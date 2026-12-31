@@ -1,241 +1,453 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<title>하자노트</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="새 아파트 사전점검 때 하자를 사진과 함께 기록하세요. 가입 없이, 내 휴대폰에만 저장됩니다.">
-<meta name="theme-color" content="#2340c8">
-<meta name="apple-mobile-web-app-title" content="하자노트">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-192.png">
+<html lang="ko"><head><meta charset="utf-8">
+<title>디아이엘 입체 점검노트</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="대연 디아이엘 사전점검 노트. 입체 도면에서 방을 누르고 하자를 사진과 함께 기록하세요.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';img-src 'self' blob: data:;font-src 'self';connect-src 'self';manifest-src 'self';worker-src 'self';base-uri 'none';form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta property="og:title" content="대연 디아이엘 사전점검 노트"><meta property="og:description" content="입체 도면에서 방을 누르고 하자를 사진과 함께 기록하세요. 가입 없이 무료이고, 기록은 내 휴대폰에만 저장됩니다."><meta property="og:image" content="https://ming-gu2431.github.io/The_IL/icon-512.png">
+<meta name="theme-color" content="#dccbb8"><meta name="apple-mobile-web-app-title" content="디아이엘 점검">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<style>@font-face{font-family:"Gowun Batang";font-weight:700;src:url(gowun.woff2) format("woff2");font-display:swap}@font-face{font-family:"Gowun Batang";font-weight:700;src:url(gowun-latin.woff2) format("woff2");font-display:swap;unicode-range:U+20-7E,U+B7}</style>
+
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#10131f);--ink:light-dark(#141829,#f0f2fa);--dim:light-dark(#596078,#a5adc6);--line:light-dark(#d9dded,#30374f);--soft:light-dark(#eef1fd,#1b2136);--blue:#2340c8;--link:light-dark(#2340c8,#9db0ff);--tag:#ff6a2b}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--g:#dccbb8;--g2:#c9b39b;--ink:#2c1f19;--dim:#6f5b4e;--line:#e5d9cc;--paper:#fff;--soft:#f5eee6;--wine:#74202f;--gold:#b98b45}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
-.in{max-width:760px;margin:auto;padding-inline:16px}
-h1,h2,p{margin:0}button,input,select,textarea{font:inherit;color:inherit}
-button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:6px 14px;cursor:pointer}
-button:disabled{opacity:.45;cursor:default}
-:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
-.main{background:var(--tag);border-color:var(--tag);color:#1d0b02;font-weight:700}
+html,body{height:100%;height:100dvh}button,label{touch-action:manipulation}#stage{-webkit-user-select:none;user-select:none}
+body{margin:0;color-scheme:light;background:var(--g);color:var(--ink);font:16px/1.5 system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow:hidden}
+h1,h2,h3{font-family:"Gowun Batang","Apple SD Gothic Neo",serif;margin:0;line-height:1.15}p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:6px 14px;cursor:pointer}
+button:disabled{opacity:.5}
+.main{background:var(--wine);border-color:var(--wine);color:#fff;font-weight:600}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
+</style></head><body>
 <style>
-header{background:var(--blue);color:#fff;padding-block:20px 18px}
-header h1{font-size:32px;line-height:1.05;font-weight:700}
-#home{width:100%;margin-top:10px;min-height:44px;background:none;border:0;border-bottom:1px solid #ffffff80;color:#fff;border-radius:0;padding:4px 0}
-#home::placeholder{color:#d3dbff;opacity:1}
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-.nums b{display:block;font-size:32px;line-height:1.1}.nums span{font-size:14px}
-#state{font-size:14px;margin-top:12px;color:#e2e7ff}
+#app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) 44%}
+#app.tall{grid-template-rows:auto minmax(0,1fr) 72%}
+header{padding:calc(12px + env(safe-area-inset-top,0px)) 16px 8px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#unit{background:none;border:0;text-align:start;padding:0}.hb{display:flex;gap:6px;flex:none}.hb button{padding-inline:13px;font-size:15px}#exp{border-radius:22px;border-color:transparent;font-weight:600}h1{font-size:26px}header p{font-size:13px;color:#574539;margin-top:2px}
+#all{background:var(--ink);border-color:var(--ink);color:#fff;border-radius:22px;flex:none;font-weight:600}
+#stage{position:relative;overflow:hidden;overflow:clip;touch-action:none;cursor:grab}
+#stage canvas{display:block;width:100%;height:100%}
+#labels,#pins{position:absolute;inset:0;pointer-events:none}
+#labels span,#pins button{position:absolute;left:0;top:0}
+#labels span{font-size:13px;font-weight:600;line-height:1.2;background:#fffffff2;border-radius:10px;padding:3px 9px;white-space:nowrap;box-shadow:0 1px 5px #2c1f1933}
+#labels .on{background:var(--gold);color:#201307}#labels .door{background:var(--ink);color:#fff}
+#pins button{pointer-events:auto;width:44px;height:48px;min-height:0;padding:0;border:0;background:none;color:#fff;font-weight:700;font-size:14px}
+#pins svg{position:absolute;left:4px;top:4px;width:36px;height:44px;filter:drop-shadow(0 2px 3px #2c1f1966)}
+#pins b{position:absolute;left:0;right:0;top:11px;line-height:20px}
+#pins .sel svg{transform:scale(1.18);transform-origin:50% 100%}
+.tools{position:absolute;right:12px;top:4px;display:flex;gap:6px}.tools button{background:#fffffff2;border:0;border-radius:22px;font-size:14px;box-shadow:0 1px 5px #2c1f1933}
+#card{position:absolute;left:12px;right:12px;bottom:12px;max-width:460px;margin:auto;background:var(--paper);border-radius:16px;padding:12px;box-shadow:0 8px 28px #2c1f1955;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px}
+#card img{width:72px;height:72px;object-fit:cover;border-radius:10px}#card h3{font-size:17px}
+#card p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#card small{color:var(--dim);font-size:13px}
+#card .x{align-self:start;border:0;padding:0 8px}#card .acts{grid-column:1/-1;display:flex;gap:8px;margin-top:6px}#card .acts button{flex:1;padding-inline:6px;font-size:15px}
+#move{position:absolute;left:12px;right:12px;bottom:12px;background:var(--ink);color:#fff;border-radius:14px;padding:8px 14px}#move button{background:none;color:#ffdca3;border:0}
+#msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;pointer-events:none}
 </style>
-<header><div class="in">
-<h1>하자노트</h1>
-<input id="home" aria-label="집 이름" placeholder="우리 집 이름 (예: 101동 1203호)" maxlength="60" disabled>
-<div class="nums"><div><b id="n1">0</b><span>점검한 항목</span></div><div><b id="n2">0</b><span>기록한 하자</span></div><div><b id="n3">0</b><span>보수 남음</span></div></div>
-<p id="state" role="status">저장된 기록을 불러오는 중입니다.</p>
-</div></header>
+<div id="app">
+<header><button id="unit" aria-label="동·호수와 타입 바꾸기"><h1 id="ttl">디아이엘</h1><p id="sum">기록을 불러오는 중입니다.</p></button><div class="hb"><button id="all">하자 목록</button><button id="exp">보고서</button></div></header>
+<div id="stage"><div id="labels"></div><div id="pins"></div><p id="msg">입체 도면을 불러오는 중입니다.</p>
+<div class="tools"><button id="home" hidden>전체 보기</button><button id="mir" aria-pressed="false">좌우 대칭</button><button id="flat" aria-pressed="false">평면으로</button></div>
+<div id="card" hidden></div><div id="move" class="row" hidden><span>하자가 있는 자리를 도면에서 눌러 주세요.</span><button id="nomove">취소</button></div></div>
 <style>
-nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .in{display:grid;grid-template-columns:1fr 1fr}
-nav button{border:0;border-radius:0;border-bottom:4px solid transparent;font-weight:600;min-height:52px;background:none}
-nav [aria-pressed=true]{border-color:var(--tag)}
-#rooms{display:flex;gap:8px;overflow-x:auto;padding-block:16px;margin-inline:-16px;padding-inline:16px}
-#rooms button{flex:none}#rooms [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
-.row{display:flex;gap:12px;justify-content:space-between;align-items:center}
-h2{font-size:22px}
-#items{list-style:none;margin:8px 0 0;padding:0}
-#items li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding-block:12px;border-top:1px solid var(--line)}
-#items small{display:block;color:var(--dim);font-size:14px}
-.two{display:flex}.two button{padding-inline:12px}.two button:first-child{border-radius:8px 0 0 8px}.two button:last-child{border-radius:0 8px 8px 0;border-left:0}
-.ok[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-.bad[aria-pressed=true]{background:var(--tag);border-color:var(--tag);color:#1d0b02;font-weight:700}
-main{padding-bottom:110px}
-.add{position:fixed;inset:auto 0 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);z-index:2}
-.add button{display:block;width:100%;max-width:728px;margin:auto;min-height:52px}
+#sheet{background:var(--paper);border-radius:24px 24px 0 0;display:grid;grid-template-rows:auto auto minmax(0,1fr);box-shadow:0 -6px 24px #2c1f1926}
+#grip{border:0;background:none;min-height:28px;padding:0;width:100%;border-radius:24px 24px 0 0}#grip::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--g2);margin:auto}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 10px;border-bottom:1px solid var(--line)}
+#chips button{flex:none;border-radius:22px;background:var(--soft);border-color:transparent}#chips [aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}
+#chips i{font-style:normal;font-size:13px;margin-left:6px;color:var(--dim)}#chips [aria-pressed=true] i{color:#ffdca3}#chips .bad{color:var(--wine);font-weight:700}
+#body{overflow-y:auto;padding:14px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+h2{font-size:24px}#body>p{color:var(--dim)}
+.bar{height:6px;border-radius:3px;background:var(--soft);margin:10px 0 4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.its{list-style:none;margin:0;padding:0}.its li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.its b{font-weight:600}.its small{display:block;color:var(--dim);font-size:14px;line-height:1.4}
+.nm{border:0;background:none;padding:0;text-align:start;width:100%;border-radius:4px}.nm b{text-decoration:underline;text-decoration-color:var(--g2);text-underline-offset:4px}.nm em{font-style:normal;font-size:13px;color:#7a5410;background:#f6ead2;border-radius:6px;padding:1px 6px;margin-left:6px;white-space:nowrap}.how{grid-column:1/-1;background:var(--soft);border-radius:10px;padding:10px 12px;font-size:15px}.prep{margin-top:14px;border-top:1px solid var(--line)}.prep summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}.prep summary::after{content:'보기';margin-left:auto;color:var(--wine)}.prep[open] summary::after{content:'접기'}.prep ul{margin:0;padding:0 0 10px 18px}.two{display:flex;gap:6px}.two button{padding-inline:12px}.two .ok[aria-pressed=true]{background:#efe0c4;border-color:var(--gold);color:#4a3207;font-weight:700}.two .no[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff;font-weight:700}
+#sheet .main.w{width:100%;min-height:50px;margin-top:16px}
+@media(min-width:860px){#app,#app.tall{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 420px}header{grid-column:1/-1}#sheet{border-radius:24px 0 0 0}#grip{visibility:hidden}}
 </style>
+<section id="sheet"><button id="grip" aria-label="점검 목록 크게 보기" aria-expanded="false"></button><div id="chips" aria-label="공간 선택"></div><div id="body"></div></section>
+</div>
 <style>
-#tip{background:var(--soft);padding-block:14px}#tip p+p{margin-top:6px}#tip a{color:var(--link);font-weight:600;display:inline-block;padding-block:8px}
-#more{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}#more p{margin-top:8px}
-.file{position:relative;overflow:hidden;display:inline-grid;place-items:center;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 14px}.file input{position:absolute;inset:0;opacity:0;width:100%;height:100%}.file:focus-within{outline:3px solid var(--tag)}
+dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(560px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);border-radius:20px}dialog::backdrop{background:#2c1f19b3}
+#form{padding:20px 16px 16px;display:grid;gap:14px}#form label{display:grid;gap:5px;font-weight:600}
+.f{width:100%;min-height:46px;border:1px solid var(--g2);border-radius:12px;background:#fff;padding:10px 12px;font-size:16px;font-weight:400}
+.pick{position:relative;border:1.5px dashed var(--gold);border-radius:12px;background:var(--soft);padding:14px;text-align:center;font-weight:600}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.pick:focus-within{outline:3px solid var(--gold)}
+.ph{display:flex;gap:8px;overflow-x:auto}.ph>*{flex:none}.ph img{height:110px;max-width:180px;object-fit:cover;border-radius:10px;display:block}.ph div button{width:100%;margin-top:4px;font-size:14px}
+#err{color:#9c1c1c}#form .main{flex:1;min-height:50px}
+#lst{padding:20px 16px}#lst article{border-top:1px solid var(--line);padding:14px 0;display:grid;gap:6px}#lst article p{white-space:pre-wrap}#lst small{color:var(--dim);font-size:14px}#lst h3{font-size:18px}#lst .acts{display:flex;flex-wrap:wrap;gap:8px}#lst .top{margin-bottom:14px}
+#toast{z-index:9;position:fixed;left:16px;right:16px;bottom:20px;max-width:480px;margin:auto;background:var(--ink);color:#fff;border:0;border-radius:14px;padding:10px 16px;inset-block-start:auto}#toast button{background:none;border:0;color:#ffdca3;font-weight:700}
 </style>
-<div id="tip" hidden><div class="in"><p id="tiptext"></p><a id="tiplink" hidden>Safari로 열기</a><button id="tipx">닫기</button></div></div>
-<nav><div class="in"><button id="t1" aria-pressed="true">방별 점검</button><button id="t2" aria-pressed="false">하자 목록</button></div></nav>
-<main class="in">
-<section id="v1">
-<div id="rooms" aria-label="방 선택"></div>
-<div class="row"><h2 id="rname"></h2><button id="addroom">방 추가</button></div>
-<form id="roomform" class="row" hidden style="margin-top:10px"><input id="newroom" class="f" aria-label="새 방 이름" placeholder="예: 드레스룸" maxlength="20" required><button class="main" style="flex:none">추가</button></form>
-<ul id="items"></ul>
-</section>
+<dialog id="dlg" aria-labelledby="dt"><form id="form"><div><h2 id="dt">하자 기록</h2><p id="dwhere" style="color:var(--dim)"></p></div>
+<label>증상<textarea id="fwhat" class="f" rows="3" maxlength="600" placeholder="예: 세면대 아래 배관에서 물이 맺힘"></textarea></label>
+<label>자세한 위치 (선택)<input id="fplace" class="f" maxlength="80" placeholder="예: 문 오른쪽 아래"></label>
+<div class="pick">사진 찍기 또는 고르기<input id="fphoto" type="file" accept="image/*" multiple aria-label="사진 찍기 또는 고르기"></div><p style="font-size:14px;color:var(--dim)">전체가 보이는 사진 한 장, 가까이 찍은 사진 한 장이면 위치를 알아보기 쉽습니다.</p><div id="fph" class="ph"></div>
+<p id="err" role="alert" hidden></p><div class="row"><button type="button" id="cancel">취소</button><button id="save" class="main">저장하고 도면에 표시</button></div></form></dialog>
+<dialog id="ld" aria-labelledby="lh"><div id="lst"></div></dialog>
 <style>
-#v2{padding-top:16px}#v2 .row{flex-wrap:wrap}
-#list{display:grid;gap:0;margin-top:12px}
-#list article{border-top:1px solid var(--line);padding-block:18px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px}
-.no{width:44px;height:44px;background:var(--tag);color:#1d0b02;font-weight:700;display:grid;place-items:center;border-radius:4px;transform:rotate(-4deg)}
-.fixed .no{background:var(--soft);color:var(--dim)}
-#list h3{margin:0;font-size:17px}#list p{white-space:pre-wrap}.dim{color:var(--dim);font-size:14px}
-.ph{display:flex;gap:8px;overflow-x:auto;margin-top:10px}.ph>*{flex:none}
-.ph img{height:120px;max-width:200px;object-fit:cover;border-radius:6px;display:block;background:var(--soft)}
-.ph button{padding:0;border:0}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.empty{padding:40px 0;color:var(--dim)}
+#su form,#ex>div{padding:22px 16px 16px;display:grid;gap:16px}#su label{display:grid;gap:5px;font-weight:600}#su .un{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ty label[hidden]{display:none!important}.op label{font-size:15px;padding:11px 12px}fieldset{border:0;padding:0;margin:0}legend{font-weight:600;padding:0;margin-bottom:6px}.ty{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ty label{position:relative;display:block!important;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:18px}.ty small{display:block;font-weight:400;color:var(--dim);font-size:13px}
+.ty input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}.ty label:has(:checked){background:var(--wine);border-color:var(--wine);color:#fff}.ty label:has(:checked) small{color:#f3d9d4}.ty label:has(:focus-visible){outline:3px solid var(--gold)}.ty label:has(:disabled){background:var(--soft);color:var(--dim)}
+#pages{display:grid;gap:10px;background:var(--g);padding:10px;border-radius:12px;max-height:46vh;overflow-y:auto}#pages img{width:100%;display:block;box-shadow:0 1px 6px #2c1f1940}
+.file{position:relative;display:grid;place-items:center;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:6px 14px}.file input{position:absolute;inset:0;opacity:0;width:100%;height:100%}.file:focus-within{outline:3px solid var(--gold)}#ex .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ex small,#su small.d{color:var(--dim);font-size:14px;font-weight:400}
 </style>
-<section id="v2" hidden>
-<div class="row"><button id="left" aria-pressed="false">보수 남은 것만</button><button id="copy">접수용 문구 복사</button></div>
-<textarea id="out" class="f" rows="8" readonly hidden aria-label="접수용 문구" style="margin-top:12px"></textarea>
-<div id="list"></div>
-<div id="more"><h2>백업</h2><p>휴대폰을 바꾸거나 기록을 옮길 때 백업 파일을 저장해 두세요. 사진도 함께 들어갑니다.</p>
-<div class="acts"><button id="exp" disabled>백업 파일 저장</button><label class="file">백업 불러오기<input id="imp" type="file" accept=".json,application/json"></label></div>
-<p class="dim">입력한 기록과 사진은 서버로 보내지 않고 이 기기에만 저장합니다. 점검 항목은 참고용이며, 하자 여부와 보수 범위는 시공사와 계약 내용에 따라 다릅니다.</p></div>
-</section>
-</main>
-<div class="add"><button id="new" class="main" disabled>하자 기록하기</button></div>
-<style>
-.f{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:9px 12px;font-size:16px}
-dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(560px,100%);max-width:100%;max-height:100%;border-radius:12px}
-dialog::backdrop{background:#000a}
-#form{padding:20px 16px;display:grid;gap:14px}#form label{display:grid;gap:5px;font-weight:600}
-#form .f{font-weight:400}#form .main{flex:1}
-.pick{position:relative;border:2px dashed var(--line);border-radius:8px;padding:14px;text-align:center;color:var(--link)}
-.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.pick:focus-within{outline:3px solid var(--tag)}
-.ph div button{display:block;margin-top:4px;width:100%;border:1px solid var(--line);font-size:14px}
-#err{color:light-dark(#b3261e,#ffb4a9)}
-#big{background:#000;width:auto}#big img{display:block;max-width:100%;max-height:80vh;margin:auto}#big button{width:100%;border:0;border-radius:0}
-#toast{position:fixed;left:16px;right:16px;bottom:92px;max-width:520px;margin:auto;background:#141829;color:#fff;border:1px solid #59607a;padding:8px 14px;border-radius:8px;z-index:5;min-height:44px}
-#toast button{background:none;color:#ffb08d;border:0;font-weight:700}
-</style>
-<dialog id="dlg" aria-labelledby="dt"><form id="form">
-<h2 id="dt">하자 기록하기</h2>
-<label>방<select id="froom" class="f"></select></label>
-<label>위치<input id="fplace" class="f" maxlength="80" placeholder="예: 창문 왼쪽 아래 벽지"></label>
-<label>증상<textarea id="fwhat" class="f" rows="3" maxlength="600" placeholder="예: 벽지가 5cm 정도 들떠 있음" required></textarea></label>
-<div class="pick">사진 찍기 또는 고르기<input id="fphoto" type="file" accept="image/*" multiple aria-label="사진 찍기 또는 고르기"></div>
-<div id="fph" class="ph" style="margin:0"></div>
-<p id="err" role="alert" hidden></p>
-<div class="row"><button type="button" id="cancel">취소</button><button id="save" class="main">저장</button></div>
-</form></dialog>
-<dialog id="big" aria-label="사진 크게 보기"><img alt="하자 사진"><button>닫기</button></dialog>
-<div id="toast" class="row" role="status" hidden><span></span><button>되돌리기</button></div>
+<dialog id="su" aria-labelledby="sh"><form id="suf"><div id="tip" hidden style="background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px"><p id="tipt"></p><a id="tipa" hidden style="display:inline-block;padding:10px 0;color:var(--wine);font-weight:700">기본 브라우저로 열기</a></div><p id="oldn" hidden style="font-size:15px">이 기기에 예전 하자노트 기록이 있습니다. <a href="old/" style="color:var(--wine);font-weight:700">예전 기록 보기</a></p><div><h2 id="sh">우리 집을 알려 주세요</h2><p style="color:var(--dim);margin-top:4px">대연 디아이엘 사전점검 노트</p></div>
+<div class="un"><label>동<input id="dong" class="f" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="101" required></label><label>호수<input id="ho" class="f" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1203" required></label></div>
+<fieldset><legend>타입</legend><div class="ty" id="tys"></div></fieldset>
+<fieldset><legend>집 방향</legend><div class="ty"><label><input type="radio" name="mi" id="mi0" value="0" checked>기본형<small>분양 도면 그대로</small></label><label><input type="radio" name="mi" id="mi1" value="1">좌우대칭형<small>도면이 뒤집힌 집</small></label></div></fieldset>
+<fieldset><legend>계약한 유상옵션 <small style="font-weight:400;color:var(--dim)">해당하는 것만</small></legend><div class="ty op" id="ops"></div></fieldset><p id="suerr" role="alert" style="color:#9c1c1c" hidden></p><button class="main" style="min-height:50px">점검 시작하기</button><small class="d">입력한 정보와 사진은 이 휴대폰에만 저장됩니다. 방향은 도면 위 버튼으로 언제든 바꿀 수 있어요.</small></form></dialog>
+<dialog id="ex" aria-labelledby="eh"><div><div class="row"><h2 id="eh">결과 보고서</h2><button id="exx">닫기</button></div><p id="est" role="status"></p><div id="pages" hidden tabindex="0" aria-label="보고서 미리보기"></div><button id="pdf" class="main" style="min-height:50px" disabled>PDF 저장하기</button>
+<div><b>기록 백업</b><br><small>휴대폰을 바꾸거나 기록을 되살릴 때 쓰는 파일입니다. PDF로는 기록을 되살릴 수 없습니다.</small></div><div class="g2"><button id="bk">백업 저장</button><label class="file">백업 불러오기<input id="im" type="file" accept=".json,application/json"></label></div><button id="wipe" style="color:#9c1c1c">이 기기의 기록 모두 지우기</button></div></dialog>
+<div id="toast" class="row" hidden role="status"><span></span><button>되돌리기</button></div>
+<script src="three.min.js"></script>
 <script>
 {
-const $=i=>document.getElementById(i);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-// 항목 id는 저장된 기록과 이어지므로 바꾸지 말 것
-const COMMON=[['wall','벽지·도장','들뜸, 찢김, 얼룩, 이음매'],['floor','바닥','찍힘, 들뜸, 소리, 수평'],['ceil','천장·몰딩','처짐, 틈, 얼룩'],['win','창문·방충망','여닫힘, 잠금, 유리 흠집, 틈'],['door','문·손잡이','여닫힘, 긁힘, 잠금'],['elec','조명·콘센트·스위치','켜짐, 흔들림, 전원']];
-const BATH=[['drain','바닥 배수','물이 고이지 않고 빠지는지'],['leak','수전·배관 누수','세면대 아래, 변기 주변'],['tile','타일·줄눈','깨짐, 빈 소리, 줄눈 빠짐'],['toilet','변기','흔들림, 물내림'],['vent','환풍기','작동, 소음'],['sili','실리콘 마감','끊김, 틈, 곰팡이'],['door','문·손잡이','여닫힘, 하부 부식'],['elec','조명·콘센트','켜짐, 방수 덮개']];
-const BASE=[
-['ent','현관',[['door','현관문·도어록','여닫힘, 찍힘, 잠금'],['shoe','신발장','문짝 수평, 경첩, 선반'],['tile','바닥 타일','깨짐, 줄눈, 빈 소리'],['light','센서등','켜짐, 꺼짐'],['wall','벽지·도장','들뜸, 찢김, 얼룩']]],
-['liv','거실',[...COMMON,['pad','월패드·인터폰','화면, 통화, 난방 조절']]],
-['kit','주방',[['sink','싱크대 배수·누수','물을 틀고 하부장 안쪽 확인'],['cab','상하부장','문짝 수평, 경첩, 긁힘'],['top','상판','깨짐, 얼룩, 이음매'],['hood','후드','작동, 소음'],['cook','가스·전기레인지','점화, 차단기'],...COMMON]],
-['bed1','안방',COMMON],['bed2','침실 2',COMMON],['bed3','침실 3',COMMON],['bath1','욕실 1',BATH],['bath2','욕실 2',BATH],
-['bal','발코니',[['drain','바닥 배수','물이 고이지 않고 빠지는지'],['crack','벽·천장 균열','갈라짐, 물 자국'],['win','창문·방충망','여닫힘, 잠금, 틈'],['paint','도장','벗겨짐, 얼룩'],['tap','수전','누수, 물 나옴'],['rail','난간','흔들림, 고정']]]];
-const S={checks:{},defects:{},rooms:{},meta:{}};
-let room='ent',only=false,ready=false,edit=null,pics=[],store,undo=null,busy=false;
-const rooms=()=>[...BASE,...Object.entries(S.rooms).sort((a,b)=>a[1].at-b[1].at).map(([i,r])=>[i,r.name,COMMON])];
-const rname=i=>rooms().find(r=>r[0]===i)?.[1]||'기타';
-const defs=()=>Object.entries(S.defects).map(([id,d])=>({id,...d})).sort((a,b)=>a.no-b.no);
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+// 점검 항목: [키, 이름, 한 줄 요령, 자세한 방법(앞에 *는 놓치기 쉬운 항목), 유상옵션 조건]. 키는 저장된 기록과 이어지므로 바꾸지 말 것
+const OPTS=[['mid','중문'],['ac','시스템에어컨'],['appl','빌트인 가전'],['ward','안방 붙박이장'],['tile','포세린 타일 바닥'],['grout','컬러 줄눈']];
+const is84=t=>t.startsWith('84'),I=(...a)=>a;
+const FL=I('floor','바닥 마루','걸어 보며 들뜸·소리, 찍힘과 긁힘','창가와 문 앞을 밟아 삐걱거리거나 꿀렁이는 곳을 찾습니다. 손전등을 바닥에 낮게 비추면 긁힘과 이음 벌어짐이 잘 보입니다.'),FM=[...FL,'!tile'],
+LV=I('level','바닥 수평','구슬이 한쪽으로 구르는지, 수평계 앱','*구슬이나 탁구공을 여러 방향으로 놓아 봅니다. 계속 한쪽으로 구르면 휴대폰 수평계 앱의 화면을 함께 찍어 두세요. 문턱처럼 바닥이 바뀌는 곳은 카드를 대어 높이 차이를 봅니다.'),
+SK=I('skirt','걸레받이·몰딩','벌어진 틈, 파손, 재료가 바뀌는 선','벽과 만나는 선을 따라가며 틈과 이음을 봅니다. 마루와 타일이 만나는 경계판이 흔들리거나 들뜨지 않는지도 확인하세요.'),
+WA=I('wall','벽지','들뜸, 찢김, 얼룩, 이음매 벌어짐','손전등을 벽에 바짝 붙여 비스듬히 비추면 들뜸과 주름이 드러납니다. 문을 닫고 문 뒤쪽 벽도 보고, 모서리에 수평계를 세워 벽이 기울지 않았는지 확인합니다.'),
+CR=I('crack','균열·결로','모서리와 창 주변의 갈라짐, 물 자국, 곰팡이','외벽 쪽 모서리와 창 주변을 봅니다. 콘크리트 외벽 균열은 폭 0.3mm 이상이면 하자로 보는 국토교통부 기준이 있고, 더 가늘어도 물이 배어 나오면 하자가 될 수 있습니다. 폭과 길이를 함께 적어 두세요.'),
+CE=I('ceil','천장·조명·환기구','도배 들뜸, 조명 켜짐, 환기구 막힘','조명을 모두 켜서 깜빡임을 보고, 스위치와 조명이 맞게 연결됐는지 확인합니다. 환기구가 막히거나 감지기와 스프링클러가 가려지지 않았는지도 봅니다.'),
+WI=I('win','창문·방충망','여닫힘, 잠금, 틈, 창틀 물 자국','창을 반쯤 열어 두고 저절로 움직이면 틀이 기울었을 수 있습니다. 닫았을 때 위아래와 좌우 틈이 고른지, 창틀 아래 물 자국이나 실리콘 끊김이 없는지, 유리 긁힘과 방충망 파손을 봅니다.'),
+EL=I('elec','콘센트·스위치','수평, 흔들림, 충전기로 전원 확인','휴대폰 충전기를 꽂아 모든 콘센트에 전기가 들어오는지 확인합니다. 기울거나 헐겁게 달린 것도 기록하세요.'),
+DO=I('door','방문·문틀','반쯤 열어 멈추는지, 잠금, 스토퍼','*문을 반쯤 열고 손을 떼었을 때 저절로 움직이면 문틀이 기울었을 수 있습니다. 닫고 틈이 고른지 보고, 손거울로 문 아래쪽 마감도 확인합니다.'),
+HE=I('heat','온도조절기','전원, 화면, 버튼 반응만 확인','*사전점검 때는 보일러와 난방을 켤 수 없습니다. 바닥이 고르게 따뜻해지는지는 입주 후 첫 난방 때 확인하세요.'),
+BI=I('built','붙박이장','문짝 수평, 선반 휨, 서랍 레일','문짝 위아래 선이 나란한지 멀리서 봅니다. 서랍은 끝까지 빼 보고, 옷봉과 선반 받침이 빠지지 않았는지 확인합니다.'),
+BD=I('bdoor','발코니 문','밀착, 잠금, 틀 휨','끝까지 닫아 틈으로 빛이 새는지 보고, 잠금과 손잡이를 확인합니다.'),
+AC=I('ac','시스템에어컨 (옵션)','계약한 위치와 대수, 전원, 송풍',t=>(is84(t)?'84타입은 거실·주방·안방 3대, 전실 선택 시 5대입니다.':'59타입은 거실·안방 2대, 전실 선택 시 4대입니다.')+' 분양 공고 기준이니 계약서와 대조하고, 전원과 바람이 나오는지 확인하세요.','ac'),
+GR=I('grout','컬러 줄눈 (옵션)','색이 고른지, 갈라짐, 들뜸','컬러 줄눈은 따로 계약한 경우에만 시공됩니다. 색이 다르거나 들뜬 곳을 봅니다.','grout'),
+WATER='물은 담당자 허락을 받고 소량만 쓰세요. ',
+BA=[I('slope','바닥 배수','물 한 컵이 배수구로 흐르는지','*'+WATER+'한 컵을 부어 배수구 쪽으로 흐르는지 보고, 고이면 크기와 시간을 적습니다. 배수구 주변의 높이 차이도 확인합니다.'),
+I('tile','벽·바닥 타일','두드려 빈 소리, 깨짐, 높이 차이','타일의 네 모서리와 가운데를 동전으로 가볍게 두드립니다. 맑고 빈 소리가 나면 들떴을 수 있으니 위치를 적고 시공사에 확인을 요청하세요. 이음매에 카드가 걸리는 곳도 표시합니다.'),
+I('caulk','메지·실리콘','타일 사이와 둘레의 빠짐, 갈라짐','타일 사이를 메운 메지(백시멘트)가 빠지거나 갈라졌는지, 세면대와 문틀 둘레 실리콘이 끊기지 않았는지 봅니다. 컬러 줄눈이 없는 것은 하자가 아닙니다.'),GR,
+I('basin','세면대','냉수 수압, 물빠짐, 아래 배관 누수','*냉수를 1~2분 쓴 뒤 마른 휴지로 아래 배관을 닦아 물기가 묻는지 봅니다. 수압은 1L 물통이 20초 안에 차는지로 가늠합니다. 온수는 입주 후에 확인하세요.'),
+I('toilet','변기·비데','물내림, 흔들림, 비데 전원','2~3번 내려 보고 5분 뒤에도 물이 계속 흐르는지 확인합니다. 좌우로 흔들리는지, 바닥과 만나는 실리콘이 온전한지 봅니다.'),
+I('shw','샤워기·선반','헤드와 호스 누수, 고정, 선반 수평','샤워기 연결부에서 물이 새는지, 벽 고정대와 젠다이 선반이 흔들리거나 기울지 않았는지 봅니다.'),
+I('acc','거울장·수건걸이','고정 상태, 문짝과 선반','거울 모서리 깨짐과 변색, 문짝 수평, 수건걸이와 휴지걸이 흔들림을 봅니다.'),
+I('vent','환풍기·점검구','휴지가 붙는지, 소음, 천장 안쪽','환풍기를 켜고 휴지를 대어 봅니다. 천장 점검구를 열 수 있으면 손전등으로 배관 주변의 물기와 이물질을 확인합니다.'),
+I('trap','배수구·냄새','뚜껑 파손, 이물질, 악취','뚜껑을 열어 공사 찌꺼기가 막고 있지 않은지, 냄새가 올라오지 않는지 봅니다.'),
+I('sill','욕실문·문턱','문틀 들뜸, 문턱 높이','문턱 높이는 습식 5cm, 건식 2cm 이상인지 재어 봅니다. 문 안쪽과 아래쪽 마감, 여닫을 때 부딪히는 곳도 확인합니다.'),
+I('belec','조명·방수 콘센트','켜짐, 콘센트 덮개, 전원','콘센트 방수 덮개가 제대로 닫히는지, 전원이 들어오는지 확인합니다.')],
+TUB=I('tub','욕조','물빠짐, 둘레 실리콘, 흠집','좌우 수평과 바닥 긁힘을 보고, 벽과 바닥에 닿는 실리콘이 끊긴 곳이 없는지 확인합니다.'),
+SHW=I('shower','샤워부스','유리 균열, 문 여닫힘, 아래쪽 물샘','유리 모서리 깨짐과 긁힘, 안전 필름을 봅니다. 문이 욕실문과 부딪히지 않는지, 아래 실리콘이 온전한지 확인합니다.'),
+SL=I('slope','바닥 배수','배수구 쪽으로 기울었는지','*'+WATER+'배수구가 없는 발코니에는 물을 붓지 말고 수평계 앱으로만 확인하세요.'),
+PT=I('paint','벽·천장 도장','벗겨짐, 덜 칠한 곳, 균열','창 모서리에서 비스듬히 뻗은 균열, 배관이 나온 자리의 마감을 봅니다.'),
+LK=I('leak','모서리 누수','바닥과 천장 구석의 물 자국','얼룩이 있으면 날짜가 남도록 사진을 찍고, 가능하면 나중에 같은 자리를 다시 찍어 비교합니다.'),
+SF=I('floor','바닥 마감','타일 깨짐, 메지 빠짐, 도장','타일 모서리를 가볍게 두드려 빈 소리가 나는 곳을 찾습니다.'),
+LI=I('light','조명','켜짐, 덮개',''),FD=n=>I('fire',n,'손을 놓으면 스스로 닫히고 잠기는지','*끝까지 열었다 놓아 봅니다. 저절로 닫히지 않거나 잠기지 않으면 기록하세요. 문 아래 틈과 문틀 기울기도 봅니다.'),
+PT8=[I('pt1','타일 들뜸','다섯 곳을 두드려 빈 소리 찾기','*네 모서리와 가운데를 동전이나 고무로 가볍게 두드립니다. 둔탁하면 정상, 맑고 빈 소리면 들뜸을 의심합니다. 소리만으로 확정하지 말고 위치와 장수를 적어 확인을 요청하세요. 금속 망치는 쓰지 마세요.','tile'),
+I('pt2','타일 높이 차이·평탄','이음매에 카드가 걸리는지','*십자로 만나는 자리에 카드를 밀어 걸리는 곳을 표시합니다. 밟았을 때 흔들리거나 소리가 나는지도 봅니다.','tile'),
+I('pt3','타일 균열·깨짐','손전등을 낮게 비춰 실금 찾기','불빛을 바닥에 비스듬히 비추면 실금과 모서리 깨짐이 보입니다. 벽과 문틀에 닿는 잘린 면도 확인합니다.','tile'),
+I('pt4','타일 표면·색','긁힘, 광택 손상, 얼룩, 색 차이','젖은 휴지로 닦아 지워지는 오염인지 봅니다. 뿌연 흰 얼룩은 날짜를 남겨 찍고 번지는지 비교합니다.','tile'),
+I('pt5','타일 메지·줄 맞춤','빠짐, 갈라짐, 줄이 곧고 폭이 고른지','손톱이나 카드로 살짝 눌러 꺼지는 곳을 찾고, 줄이 벽과 나란한지 봅니다.','tile'),
+I('pt6','타일 경계·가구 아래','마루와 만나는 판, 가구와 문틀 하단','경계판의 흔들림과 높이 차이, 걸레받이와 가구 아래 실리콘 빠짐을 봅니다. 깨졌을 때 쓸 같은 종류의 여분 타일을 어디에 보관하는지도 물어보세요.','tile')];
+const ITEMS=(id,t)=>({
+ent:[I('fdoor','현관문','천천히 끝까지 닫히는지, 덜컹거림, 녹','*활짝 열고 손을 떼어 쾅 닫히거나 덜 닫히는지 봅니다. 반쯤 열었을 때 저절로 움직이면 문틀 기울기를 의심하고, 닫고 나서 틈이 고른지 확인합니다.'),I('lock','도어록·초인종·센서등','잠금 2~3번, 월패드 화면, 불 켜짐','잠근 뒤 문을 흔들어 보고, 초인종을 눌러 월패드에 화면과 소리가 나오는지 확인합니다.'),I('shoe','신발장','문짝 수평, 선반 휨과 누락, 거울','문을 모두 열어 경첩과 선반 받침을 봅니다. 신발장 옆과 위쪽 벽 마감, 거울 모서리도 확인하세요.'),I('tile','바닥·디딤석','타일 깨짐, 빈 소리, 마루와 높이 차이','타일과 디딤석을 가볍게 두드려 보고, 이음매에 카드를 대어 높이 차이를 봅니다.'),
+I('mid','중문 (옵션)','레일 걸림, 소음, 수직, 계약한 형식',(t==='59A'?'59A는 여닫이(스윙)':t+'는 3연동 미닫이')+' 형식입니다. 분양 공고 기준이니 계약서와 대조하고, 반쯤 열어 멈추는지 확인하세요.','mid'),LV,WA,CE,I('meter','수도계량기','집 안 물을 모두 잠근 뒤 도는지','*수도꼭지를 모두 잠갔는데 바늘이 움직이면 누수를 의심합니다. 검침값도 사진으로 남기세요.'),I('panel','분전반·통신함','차단기 이름표, 덮개 고정','차단기가 모두 올라가 있고 이름표가 맞는지 봅니다. 타는 냄새나 소리가 나면 만지지 말고 바로 담당자를 부르세요.'),I('hall','집 앞 복도','타일, 도장, 조명, 소화전 문','공용 부분의 하자는 우리 집 하자와 따로 접수합니다. 이 항목에 남기면 구분하기 쉽습니다.')],
+liv:[LV,FM,...PT8,SK,HE,I('art','아트월','수직, 이음 간격, 모서리 깨짐','*손으로 쓸어 걸리는 곳을 찾고, 수평계를 왼쪽·가운데·오른쪽에 대어 봅니다. 벽지와 만나는 선도 확인하세요.'),WA,CR,I('pad','월패드','화면, 터치, 통화 음질','조명과 환기가 조작되는지, 방문자 얼굴이 화면에 잘 잡히는지 확인합니다.'),I('well','우물천장·커튼박스','테두리 높이, 간접조명, 안쪽 마감','커튼박스 안쪽은 휴대폰을 위로 들고 찍으면 보입니다.'),CE,I('erv','전열교환기','바람 세기, 소음','월패드나 스위치로 환기를 켜서 바람이 나오는지 봅니다. 필터 덮개는 열지 마세요.'),WI,EL,AC],
+kit:[I('sink','싱크볼·수전','냉수 수압, 물빠짐, 하부장 누수','*냉수를 1~2분 쓴 뒤 하부장 안의 배관을 마른 휴지로 닦아 물기를 확인합니다. 한 번에 물을 빼며 역류나 꾸르륵 소리, 냄새도 봅니다. 온수는 입주 후에 확인하세요.'),I('cab','상·하부장','문짝 선, 경첩, 서랍 레일','멀리서 문짝 높이와 간격을 보고, 서랍은 끝까지 빼 봅니다. 상부장 위쪽 벽과 천장 마감이 빠지지 않았는지도 확인하세요.'),I('top','상판','수평, 이음, 긁힘, 오염','*물컵이나 구슬을 올려 기울었는지 봅니다. 벽 타일과 만나는 실리콘이 끊긴 곳이 없는지 확인합니다.'),I('fridge','냉장고 자리','폭·깊이·높이 실측, 수평','*들어갈 냉장고 크기와 맞는지 줄자로 재어 적어 두세요. 장의 옆면과 윗면이 기울지 않았는지도 봅니다.'),I('hood','후드','휴지가 붙는지, 소음, 배기구 연결','켜고 휴지를 대어 빨아들이는지 봅니다.'),I('cook','쿡탑·오븐','전원, 표시창, 수평','전원과 표시창을 확인합니다. 가스가 연결된 집은 연결부도 봅니다.'),I('appl','빌트인 가전 (옵션)','품목·모델·위치, 문 여닫힘','식기세척기, 냉장고, 김치냉장고, 의류관리기 중 계약한 품목과 모델을 대조합니다. 문이 옆 가구와 부딪히는지, 식기세척기 급배수 연결에 물기가 없는지 봅니다.','appl'),I('dist','난방분배기','물기, 녹, 방 이름 표시','겉에서 물기와 녹, 방 이름표만 봅니다. 밸브는 돌리지 마세요.'),I('wtile','벽 타일','빈 소리, 깨짐, 메지 빠짐','두드려 빈 소리가 나는 곳을 찾고 줄이 곧은지 봅니다. 컬러 줄눈이 없는 것은 하자가 아닙니다.'),LV,FM,...PT8,CE,WI,EL,...(is84(t)?[AC]:[])],
+m:[DO,LV,FL,SK,HE,WA,CR,...(t==='84B'?[]:[[...BI.slice(0,1),'안방 붙박이장 (옵션)',...BI.slice(2),'ward']]),CE,BD,EL,AC],
+dr:[I('cab','수납장','문짝과 서랍, 선반 휨과 누락',(t==='84B'?'84B는 대형 드레스룸을 선택하면 안방 붙박이장이 설치되지 않습니다. 계약서와 대조하세요. ':'')+'선반과 행거가 수평인지, 벽에 단단히 고정됐는지 봅니다.'),I('pdoor','문','걸림 없이 여닫히는지, 손잡이',''),FL,WA,CE,EL,...(t==='84A'?[WI]:[])],
+pw:[I('van','화장대','수평, 서랍 여닫기, 선반 파손','서랍을 4~5번 여닫고, 상판이 기울거나 벽에서 흔들리지 않는지 봅니다.'),...(t==='84A'?[BA.find(i=>i[0]==='basin')]:[]),I('mir','거울','흠집, 고정, 조명',''),FL,WA,CE,EL],
+r1:[DO,LV,FL,SK,HE,WA,CR,...(['59A','84A'].includes(t)?[BI]:[]),CE,WI,EL],r2:[DO,LV,FL,SK,HE,WA,CR,...(['59B','84B'].includes(t)?[BI]:[]),CE,WI,EL],
+b1:[TUB,...BA],b2:[SHW,...(t==='84A'?BA.filter(i=>i[0]!=='basin'):BA)],
+p1:[I('shelf','선반','수평, 고정, 휨과 파손','손으로 눌러 흔들리는지 보고 받침이 빠지지 않았는지 확인합니다.'),I('pdoor','문','여닫힘, 수평, 손잡이',''),WA,FL,LI],
+v1:[SL,I('rail','난간·창','난간 흔들림, 창 여닫힘과 잠금','난간대를 잡고 흔들리는지 확인하되 몸을 기대지 마세요.'),PT,LK,I('pipe','선홈통','고정, 이음부 물 자국',''),SF,WI,EL],
+v2:[I('tap','수도꼭지','냉수 수압, 연결부 누수','호스 연결부에 물기가 있는지 휴지로 닦아 봅니다. 온수는 입주 후에 확인하세요.'),SL,I('trap','배수구·냄새','뚜껑, 이물질, 악취',''),I('wash','세탁기 자리','폭·깊이·높이 실측, 전용 콘센트','*세탁기와 건조기를 놓을 자리를 줄자로 재고, 급수와 배수 위치를 사진으로 남기세요.'),SF,PT,LK,WI,EL],
+ac:[FD('실외기실 문'),I('gal','갤러리창','여닫힘, 흔들림, 방충망',''),I('unit','배관·배수','배관 구멍 마감, 배수 호스, 실외기 고정','배관이 지나는 구멍 둘레가 메워졌는지 봅니다. 시스템에어컨을 계약했다면 실외기 고정과 대수도 확인합니다.'),PT,SF],
+sh:[FD('방화문'),PT,SF,WI,I('light','조명·감지기','켜짐, 가림',''),],
+all:[I('opts','유상옵션 대조','계약서와 품목·모델·위치·개수 비교','*계약서를 옆에 두고 하나씩 대조합니다. 분양 카탈로그와 다르게 시공된 곳도 여기에 기록하세요.'),I('boil','보일러 겉면','물기, 녹, 누수 흔적, 배관 단열재','*보일러는 켜지 않습니다. 배관 이음의 물기와 녹, 단열재가 벗겨진 곳만 봅니다.'),I('fire','소방 설비','감지기·스프링클러 가림, 도장, 파손','눈으로만 확인하고 만지거나 작동시키지 마세요.'),I('lan','인터넷·TV 단자','위치, 개수, 흔들림',''),I('gap','문·가구 틈','모든 문을 닫고 선과 틈이 고른지','집 전체를 한 바퀴 돌며 문짝 높이와 위·옆·아래 틈을 다시 봅니다.')]
+})[id==='p2'?'p1':id];
+// 방: id, 이름, 바닥, 사각형들, 이름표 자리. 벽: x1,y1,x2,y2,두께,[종류,시작,끝] (d문 f접이문 o트임 g창 s유리문 a갤러리창)
+// 문짝: 경첩x,y,길이,열린 방향(도),금속 여부. 가구: x1,y1,x2,y2,높이,색,바닥높이. 좌표는 원본 도면 픽셀, K는 1px의 길이(m)
+const PLANS={
+'59A':{K:0.01645,b:[19,22,651,692],gate:[90,243,190],voids:[[157,148,261,170],[463,35,517,70]],glass:[541,300,605,302],
+rooms:[
+["ent","현관","stone",[[25,283,140,394]],[88,345]],
+["liv","거실","wood",[[202,394,431,605],[140,318,261,394]],[322,500]],
+["kit","주방·식당","wood",[[333,35,463,148],[261,148,463,394],[463,244,537,394]],[362,170]],
+["m","안방","wood",[[431,394,641,586]],[528,490]],
+["r1","침실1","wood",[[25,394,202,605]],[130,515]],
+["r2","침실2","wood",[[463,70,641,244]],[535,160]],
+["b1","욕실1","tile",[[157,170,261,318]],[212,262]],
+["b2","욕실2","tile",[[537,244,641,394]],[572,325]],
+["v1","발코니1","stone",[[431,586,535,686]],[482,625]],
+["v2","발코니2","stone",[[214,28,333,148]],[290,92]],
+["ac","실외기실","stone",[[535,586,645,686]],[592,640]]],
+walls:[[25,283,25,605,12],[25,283,157,283,12,["d",60,120]],[140,283,140,318,9],[157,148,157,318,10],[157,148,333,148,10],[157,170,261,170,6],[261,148,261,318,7],[140,318,261,318,8,["d",212,256]],[214,28,214,148,11],[214,28,333,28,11,["g",285,315]],[333,28,333,148,9,["d",92,143]],[333,35,463,35,11,["g",350,422]],[463,35,463,244,10],[463,35,517,35,8],[517,35,517,70,8],[463,70,641,70,11,["g",537,616]],[641,70,641,586,12],[463,244,641,244,8,["d",475,528]],[537,244,537,394,8],[609,244,609,302,5],[609,302,641,302,5],[431,394,641,394,8,["d",437,488],["d",543,585]],[431,388,431,605,10],[431,586,641,586,11,["s",436,522]],[202,394,202,605,9],[25,605,431,605,11,["g",74,178],["s",236,394]],[25,394,202,394,8,["d",142,194]],[431,605,431,686,9],[431,686,645,686,9,["g",440,525],["a",558,618]],[645,586,645,686,9],[535,586,535,686,8,["d",618,658]]],
+doors:[[120,283,58,-90,1],[194,394,50,78],[437,394,49,78],[475,244,51,-78],[256,318,42,-100],[543,394,40,-80],[333,92,49,-170,1],[535,658,38,172,1]],
+furn:[[31,290,54,388,1.1,"#a9805a"],[32,400,117,437,1.1,"#d9c7b2"],[340,41,457,85,0.86,"#8a6547"],[415,85,457,205,0.86,"#8a6547"],[338,39,459,86,0.03,"#f7f1e8",0.86],[413,86,459,206,0.03,"#f7f1e8",0.86],[347,50,402,78,0.02,"#a89c90",0.89],[420,122,448,155,0.02,"#2b2320",0.89],[266,155,306,314,1.15,"#a9805a"],[374,235,428,310,0.05,"#6d4a33",0.68],[380,241,384,245,0.68,"#4d3425"],[418,241,422,245,0.68,"#4d3425"],[380,300,384,304,0.68,"#4d3425"],[418,300,422,304,0.68,"#4d3425"],[356,243,371,268,0.45,"#c9a98a"],[356,280,371,305,0.45,"#c9a98a"],[431,243,446,268,0.45,"#c9a98a"],[431,280,446,305,0.45,"#c9a98a"],[168,178,256,221,0.52,"#fffaf3"],[175,184,249,215,0.02,"#b9d3d6",0.52],[164,230,196,264,0.7,"#8a6547"],[164,230,196,264,0.08,"#fffaf3",0.7],[164,276,190,300,0.42,"#fffaf3"],[606,309,634,344,0.7,"#8a6547"],[606,309,634,344,0.08,"#fffaf3",0.7],[606,353,634,376,0.42,"#fffaf3"],[232,450,372,580,0.02,"#e9dccb"],[214,470,250,565,0.4,"#b58a63"],[206,470,216,565,0.78,"#a2774f"],[218,474,248,516,0.1,"#c79d76",0.4],[218,519,248,561,0.1,"#c79d76",0.4],[280,495,315,540,0.32,"#6d4a33"],[420,455,427,560,0.42,"#6d4a33"],[545,425,628,520,0.3,"#6d4a33"],[545,427,626,518,0.2,"#fbf4ea",0.3],[545,427,590,518,0.03,"#b9947a",0.5],[600,432,622,470,0.12,"#fff",0.5],[600,475,622,513,0.12,"#fff",0.5],[628,420,635,525,0.95,"#8a6547"],[38,500,96,594,0.3,"#6d4a33"],[40,502,94,592,0.18,"#fbf4ea",0.3],[40,502,94,545,0.03,"#a8a48e",0.48],[45,568,89,588,0.12,"#fff",0.48],[574,82,632,180,0.3,"#6d4a33"],[576,84,630,178,0.18,"#fbf4ea",0.3],[576,130,630,178,0.03,"#c4a294",0.48],[581,88,625,108,0.12,"#fff",0.48],[222,34,256,50,0.8,"#fffaf3"],[224,76,270,122,0.95,"#efe6da"],[560,650,615,677,0.85,"#e3d8ca"]]},
+'84B':{K:0.0162,b:[-158,2,836,693],gate:[271,158,112],voids:[[338,108,371,318],[541,600,563,682],[179,628,214,687]],glass:[425,117,427,209],
+rooms:[
+["ent","현관","stone",[[187,211,335,320],[238,187,306,211]],[276,272]],
+["liv","거실","wood",[[540,317,803,600],[373,317,540,400],[38,320,373,400]],[668,470]],
+["kit","주방·식당","wood",[[331,400,540,562],[331,562,537,682]],[412,500]],
+["m","안방","wood",[[519,113,745,317]],[572,262]],
+["dr","드레스룸","wood",[[583,5,745,113]],[665,66]],
+["pw","파우더룸","wood",[[462,5,583,113]],[520,80]],
+["r1","침실1","wood",[[38,405,211,626]],[150,530]],
+["r2","침실2","wood",[[-153,320,38,540]],[-35,440]],
+["b1","욕실1","tile",[[367,213,519,315]],[440,282]],
+["b2","욕실2","tile",[[367,113,519,213]],[464,150]],
+["p1","팬트리1","wood",[[211,405,326,477]],[268,442]],
+["p2","팬트리2","wood",[[211,477,326,562]],[262,522]],
+["v1","발코니1","stone",[[745,188,830,315]],[790,262]],
+["v2","발코니2","stone",[[214,562,331,687]],[290,650]],
+["ac","실외기실","stone",[[745,102,830,188]],[790,146]],
+["sh","대피공간","stone",[[745,5,830,102]],[795,50]]],
+walls:[[238,187,306,187,8,["d",243,302]],[238,187,238,211,8],[306,187,306,211,8],[187,211,238,211,8],[306,211,335,211,8],[187,211,187,320,8],[335,211,335,320,6],[234,211,234,320,7,["f",241,290]],[187,320,234,320,8],[308,320,373,320,8],[338,108,338,211,8],[338,108,462,108,9],[367,108,367,320,9],[519,113,519,317,8],[367,213,519,213,8],[462,113,583,113,8,["d",467,512],["o",524,579]],[583,113,745,113,8],[462,5,462,113,10],[462,5,830,5,8],[583,5,583,113,8,["f",48,98]],[373,317,745,317,9,["d",375,417],["d",526,577]],[745,5,745,317,11,["s",205,308]],[830,5,830,315,9,["g",18,95],["a",115,178],["g",197,303]],[745,102,830,102,9,["d",767,808]],[745,188,830,188,8,["d",776,818]],[745,315,830,315,9],[803,315,803,602,11,["s",350,570]],[537,601,808,601,10,["g",605,697]],[537,542,537,682,8],[563,601,563,682,8],[331,682,567,682,11,["g",378,445]],[331,554,375,554,6],[331,403,375,403,6],[38,320,187,320,8],[38,320,38,626,9,["d",330,380]],[38,405,331,405,9,["d",47,97],["f",241,292]],[211,405,211,626,8,["f",485,534]],[211,477,326,477,7],[328,405,328,562,9],[211,562,335,562,9],[35,626,214,626,11,["g",62,158]],[214,562,214,687,8],[331,562,331,682,8,["d",576,628]],[179,687,333,687,9,["g",260,317]],[179,628,179,687,7],[-153,320,38,320,8],[-153,320,-153,540,9],[-153,540,38,540,10,["g",-105,3]]],
+doors:[[302,187,58,-90,1],[38,331,48,172],[47,405,49,84],[527,317,49,-84],[376,315,41,-84],[511,113,42,96],[331,577,49,176,1],[768,102,39,-86,1],[817,188,40,92,1]],
+furn:[[193,217,212,316,1.1,"#a9805a"],[309,216,331,306,1.1,"#a9805a"],[466,22,580,45,0.75,"#8a6547"],[466,22,580,45,0.03,"#f7f1e8",0.75],[588,9,740,32,1.1,"#d9c7b2"],[634,86,740,109,1.1,"#d9c7b2"],[433,175,467,206,0.7,"#8a6547"],[433,175,467,206,0.08,"#fffaf3",0.7],[478,168,500,207,0.42,"#fffaf3"],[383,218,407,257,0.42,"#fffaf3"],[427,218,461,250,0.7,"#8a6547"],[427,218,461,250,0.08,"#fffaf3",0.7],[470,221,512,306,0.52,"#fffaf3"],[476,229,506,298,0.02,"#b9d3d6",0.52],[606,120,712,236,0.3,"#6d4a33"],[608,122,710,234,0.2,"#fbf4ea",0.3],[608,172,710,234,0.03,"#b9947a",0.5],[614,126,655,148,0.12,"#fff",0.5],[663,126,704,148,0.12,"#fff",0.5],[602,118,716,123,0.95,"#8a6547"],[334,409,374,551,1.15,"#a9805a"],[338,634,532,676,0.86,"#8a6547"],[489,560,532,634,0.86,"#8a6547"],[450,518,532,560,0.86,"#8a6547"],[337,632,533,677,0.03,"#f7f1e8",0.86],[487,560,533,632,0.03,"#f7f1e8",0.86],[449,517,533,560,0.03,"#f7f1e8",0.86],[380,641,437,667,0.02,"#a89c90",0.89],[495,586,525,618,0.02,"#2b2320",0.89],[450,421,498,516,0.05,"#6d4a33",0.68],[455,426,459,430,0.68,"#4d3425"],[489,426,493,430,0.68,"#4d3425"],[455,508,459,512,0.68,"#4d3425"],[489,508,493,512,0.68,"#4d3425"],[431,426,446,450,0.45,"#c9a98a"],[502,426,517,450,0.45,"#c9a98a"],[431,457,446,480,0.45,"#c9a98a"],[502,457,517,480,0.45,"#c9a98a"],[431,488,446,511,0.45,"#c9a98a"],[502,488,517,511,0.45,"#c9a98a"],[596,385,752,520,0.02,"#e9dccb"],[606,326,742,366,0.4,"#b58a63"],[606,324,742,335,0.78,"#a2774f"],[610,337,672,364,0.1,"#c79d76",0.4],[676,337,738,364,0.1,"#c79d76",0.4],[640,418,708,458,0.32,"#6d4a33"],[600,583,760,593,0.35,"#6d4a33"],[46,500,108,614,0.3,"#6d4a33"],[48,502,106,612,0.18,"#fbf4ea",0.3],[48,502,106,555,0.03,"#a8a48e",0.48],[53,586,101,608,0.12,"#fff",0.48],[297,411,322,473,1,"#c9ab8b"],[216,449,297,473,1,"#c9ab8b"],[297,484,322,557,1,"#c9ab8b"],[218,537,297,557,1,"#c9ab8b"],[224,585,268,634,0.95,"#efe6da"],[223,647,239,679,0.8,"#fffaf3"],[768,120,805,172,0.85,"#e3d8ca"],[-148,325,-46,361,1.1,"#d9c7b2"],[-145,408,-83,531,0.3,"#6d4a33"],[-143,410,-85,529,0.2,"#fbf4ea",0.3],[-143,410,-85,468,0.03,"#c4a294",0.5],[-139,502,-89,525,0.12,"#fff",0.5]]},
+'59B':{K:0.02172,b:[9,3,601,428],gate:[174,64,30],voids:[[94,103,145,168],[14,103,94,118],[231,82,265,164],[265,141,305,164],[253,384,279,421],[453,391,473,422]],glass:[307,90,309,138],
+rooms:[
+["ent","현관","stone",[[145,103,221,168],[147,84,201,103]],[172,138]],
+["liv","거실","wood",[[400,164,578,333],[95,168,284,226],[284,164,400,221]],[505,262]],
+["kit","주방·식당","wood",[[279,221,400,333],[279,333,389,421]],[340,290]],
+["m","안방","wood",[[313,8,521,84],[378,84,521,164]],[495,112]],
+["r1","침실1","wood",[[145,226,279,383]],[222,320]],
+["r2","침실2","wood",[[14,226,145,383]],[95,320]],
+["b1","욕실1","tile",[[14,118,95,226]],[64,186]],
+["b2","욕실2","tile",[[265,84,378,141],[305,141,378,164]],[326,112]],
+["v1","발코니1","stone",[[521,83,596,162]],[556,130]],
+["v2","발코니2","stone",[[389,333,473,391],[389,391,453,422]],[422,372]],
+["ac","실외기실","stone",[[521,8,596,83]],[552,45]]],
+walls:[[147,84,201,84,6,["d",151,197]],[147,84,147,103,5],[201,84,201,103,5],[14,103,147,103,6],[201,103,221,103,6],[145,103,145,168,5],[221,103,221,166,4],[94,167,145,167,4],[14,103,14,383,7],[14,118,95,118,5],[95,118,95,226,5,["d",187,219]],[14,226,284,226,8,["d",101,139],["d",232,271]],[145,226,145,383,7],[279,226,279,421,7],[279,224,317,224,4],[14,383,279,383,7,["g",51,128],["g",164,236]],[253,383,253,421,5],[253,421,392,421,7,["g",305,360]],[389,335,389,421,7,["d",340,379]],[386,334,580,334,7,["g",492,559]],[473,334,473,422,5],[453,391,473,391,4],[453,391,453,422,4],[389,422,473,422,6,["g",399,434]],[578,162,578,334,7,["s",191,307]],[204,165,580,165,7,["d",384,423]],[313,8,313,84,6],[313,8,596,8,6],[521,8,521,165,7,["s",93,158]],[231,82,378,82,6,["d",341,373]],[378,82,378,165,6],[231,82,231,165,5],[265,84,265,141,5],[265,141,305,141,5],[305,141,305,165,5],[521,83,596,83,6,["d",546,578]],[596,8,596,162,7,["a",20,66],["g",92,157]],[521,162,596,162,6]],
+doors:[[197,84,44,-90,1],[95,219,33,184],[138,228,40,94],[270,228,40,94],[385,163,38,-84],[372,84,32,96],[390,341,38,4,1],[577,84,31,86,1]],
+furn:[[204,107,219,162,1.1,"#a9805a"],[20,231,83,259,1.1,"#d9c7b2"],[21,121,90,152,0.52,"#fffaf3"],[26,125,84,148,0.02,"#b9d3d6",0.52],[18,158,46,184,0.7,"#8a6547"],[18,158,46,184,0.08,"#fffaf3",0.7],[18,195,54,212,0.42,"#fffaf3"],[312,136,341,161,0.7,"#8a6547"],[312,136,341,161,0.08,"#fffaf3",0.7],[348,127,366,161,0.42,"#fffaf3"],[284,228,316,321,1.15,"#a9805a"],[284,322,316,417,0.86,"#8a6547"],[316,384,385,417,0.86,"#8a6547"],[367,277,398,330,0.86,"#8a6547"],[283,322,317,418,0.03,"#f7f1e8",0.86],[317,383,385,418,0.03,"#f7f1e8",0.86],[366,276,399,330,0.03,"#f7f1e8",0.86],[289,331,312,354,0.02,"#2b2320",0.89],[319,392,362,411,0.02,"#a89c90",0.89],[367,222,403,275,0.05,"#6d4a33",0.68],[370,225,373,228,0.68,"#4d3425"],[397,225,400,228,0.68,"#4d3425"],[370,269,373,272,0.68,"#4d3425"],[397,269,400,272,0.68,"#4d3425"],[354,230,365,245,0.45,"#c9a98a"],[405,230,416,245,0.45,"#c9a98a"],[354,253,365,268,0.45,"#c9a98a"],[405,253,416,268,0.45,"#c9a98a"],[402,13,476,105,0.3,"#6d4a33"],[403,14,475,104,0.2,"#fbf4ea",0.3],[403,59.08294930875576,475,104,0.03,"#b9947a",0.5],[405,16,473,31.433179723502302,0.12,"#fff",0.5],[152,284,198,376,0.3,"#6d4a33"],[153,285,197,375,0.2,"#fbf4ea",0.3],[153,285,197,329.91705069124424,0.03,"#a8a48e",0.5],[155,357.5668202764977,195,373,0.12,"#fff",0.5],[21,284,67,376,0.3,"#6d4a33"],[22,285,66,375,0.2,"#fbf4ea",0.3],[22,285,66,329.91705069124424,0.03,"#c4a294",0.5],[24,357.5668202764977,64,373,0.12,"#fff",0.5],[438,206,552,296,0.02,"#e9dccb"],[446,170,548,200,0.4,"#b58a63"],[446,170,548,178,0.78,"#a2774f"],[449,179,496,198,0.1,"#c79d76",0.4],[498,179,545,198,0.1,"#c79d76",0.4],[470,226,522,256,0.32,"#6d4a33"],[420,321,486,329,0.35,"#6d4a33"],[437,341,469,378,0.95,"#efe6da"],[437,396,449,418,0.8,"#fffaf3"],[572,22,591,62,0.85,"#e3d8ca"]]},
+'84A':{K:0.0218,b:[-8,28,556,564],gate:[47,220,186],voids:[[97,122,177,169],[331,34,360,71],[390,212,413,257]],glass:[413,256,467,258],
+rooms:[
+["ent","현관","stone",[[-3,259,95,342],[-3,342,81,362],[20,240,74,259]],[54,305]],
+["liv","거실","wood",[[144,340,360,533],[95,282,332,340],[332,310,360,340]],[250,445]],
+["kit","주방·식당","wood",[[219,34,331,122],[177,122,331,282],[331,250,390,310]],[236,150]],
+["m","안방","wood",[[360,310,547,485]],[415,400]],
+["dr","드레스룸","wood",[[467,71,547,231]],[505,150]],
+["pw","파우더룸","wood",[[467,231,547,310]],[497,272]],
+["r1","침실1","wood",[[-3,362,144,533],[81,342,144,362]],[92,460]],
+["r2","침실2","wood",[[331,71,467,212],[331,212,390,250]],[380,150]],
+["b1","욕실1","tile",[[97,169,177,282]],[130,232]],
+["b2","욕실2","tile",[[413,212,467,257],[390,257,467,310]],[438,280]],
+["v1","발코니1","stone",[[363,485,468,558]],[412,525]],
+["v2","발코니2","stone",[[132,32,219,120]],[185,76]],
+["ac","실외기실","stone",[[468,485,550,558]],[510,520]]],
+walls:[[20,240,74,240,6,["d",23,70]],[20,240,20,259,5],[74,240,74,259,5],[-3,259,20,259,6],[74,259,97,259,6],[-3,259,-3,533,8],[-3,362,81,362,5],[81,342,81,362,5],[81,342,146,342,6,["d",98,137]],[144,340,144,533,8],[-3,533,363,533,8,["g",34,126],["s",170,334]],[97,122,97,283,6],[97,169,177,169,5],[177,122,177,282,5],[97,281,212,281,5,["d",104,137]],[97,121,223,121,6],[132,32,132,121,5],[132,32,219,32,5,["g",190,213]],[220,32,220,121,7,["d",75,115]],[220,34,360,34,7,["g",253,306]],[360,34,360,71,6],[331,71,549,71,7,["g",376,449],["g",487,526]],[331,34,331,250,8],[331,250,390,250,5,["d",341,381]],[390,212,390,310,5],[390,212,467,212,5],[413,212,413,257,3],[390,257,413,257,3],[467,71,467,310,6,["d",271,304]],[467,232,547,232,5,["f",474,508]],[547,71,547,485,8],[356,310,547,310,8,["o",469,514]],[360,310,360,533,8,["d",320,358]],[360,485,551,485,7,["s",375,455]],[363,485,363,558,7],[468,485,468,558,6,["d",508,541]],[550,485,550,558,6],[363,558,550,558,6,["g",375,456],["a",486,530]]],
+doors:[[70,240,45,-90,1],[136,343,40,94],[105,281,32,-84],[219,114,38,182,1],[342,250,39,-86],[466,303,32,184],[361,321,38,4],[467,540,33,182,1]],
+furn:[[2,263,20,336,1.1,"#a9805a"],[2,344,77,358,1.1,"#a9805a"],[2,366,85,393,1.1,"#d9c7b2"],[102,173,173,205,0.52,"#fffaf3"],[108,177,166,201,0.02,"#b9d3d6",0.52],[147,211,174,238,0.7,"#8a6547"],[147,211,174,238,0.08,"#fffaf3",0.7],[140,250,174,268,0.42,"#fffaf3"],[393,274,427,291,0.42,"#fffaf3"],[516,236,543,306,0.8,"#8a6547"],[516,236,543,306,0.03,"#f7f1e8",0.8],[517,275,533,296,0.06,"#fff",0.83],[470,95,488,163,1.1,"#d9c7b2"],[523,76,543,226,1.1,"#d9c7b2"],[180,125,212,278,1.15,"#a9805a"],[224,38,327,70,0.86,"#8a6547"],[297,70,327,161,0.86,"#8a6547"],[263,161,327,192,0.86,"#8a6547"],[224,38,328,71,0.03,"#f7f1e8",0.86],[296,71,328,161,0.03,"#f7f1e8",0.86],[262,161,328,193,0.03,"#f7f1e8",0.86],[249,46,291,66,0.02,"#a89c90",0.89],[300,101,323,126,0.02,"#2b2320",0.89],[263,194,298,267,0.05,"#6d4a33",0.68],[266,197,269,200,0.68,"#4d3425"],[292,197,295,200,0.68,"#4d3425"],[266,261,269,264,0.68,"#4d3425"],[292,261,295,264,0.68,"#4d3425"],[250,199,261,214,0.45,"#c9a98a"],[300,199,311,214,0.45,"#c9a98a"],[250,222,261,237,0.45,"#c9a98a"],[300,222,311,237,0.45,"#c9a98a"],[250,245,261,260,0.45,"#c9a98a"],[300,245,311,260,0.45,"#c9a98a"],[450,350,542,424,0.3,"#6d4a33"],[451,351,541,423,0.2,"#fbf4ea",0.3],[451,351,495.91705069124424,423,0.03,"#b9947a",0.5],[523.5668202764977,353,539,421,0.12,"#fff",0.5],[4,432,50,524,0.3,"#6d4a33"],[5,433,49,523,0.2,"#fbf4ea",0.3],[5,433,49,477.91705069124424,0.03,"#a8a48e",0.5],[7,505.5668202764977,47,521,0.12,"#fff",0.5],[417,78,463,170,0.3,"#6d4a33"],[418,79,462,169,0.2,"#fbf4ea",0.3],[418,124.08294930875576,462,169,0.03,"#c4a294",0.5],[420,81,460,96.4331797235023,0.12,"#fff",0.5],[170,385,300,500,0.02,"#e9dccb"],[150,392,180,492,0.4,"#b58a63"],[150,392,158,492,0.78,"#a2774f"],[159,395,178,441,0.1,"#c79d76",0.4],[159,443,178,489,0.1,"#c79d76",0.4],[212,422,240,462,0.32,"#6d4a33"],[348,400,355,490,0.35,"#6d4a33"],[136,71,168,106,0.95,"#efe6da"],[147,35,171,46,0.8,"#fffaf3"],[486,533,528,553,0.85,"#e3d8ca"]]},
+};
+for(const[t,p]of Object.entries(PLANS))p.rooms=[...p.rooms,['all','집 전체',null,[],null]].map(([id,n,mat,rc,c])=>({id,n,mat,rc,c,it:ITEMS(id,t)}));
+const H=1.25;let type="59A",mir=false,ROOMS=PLANS[type].rooms;
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),R=i=>ROOMS.find(r=>r.id===i),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const S={checks:{},defects:{},meta:{},draft:{}},ck=(r,k)=>type+':'+r+'-'+k;let sel=null,pin=null,moving=null,edit=null,pics=[],ready=false,busy=false,only=false,undo=null,paint3=()=>{},focus=()=>{},rebuild=()=>draw(),snap=null,db=null;
+const defs=()=>Object.entries(S.defects).map(([id,d])=>({id,...d})).filter(d=>d.t===type).sort((a,b)=>a.no-b.no),open=(r,k)=>defs().filter(d=>!d.done&&d.room===r&&(!k||d.item===k));
+const iname=d=>R(d.room)?.it.find(i=>i[0]===d.item)?.[1]||'기타',okp=p=>/^data:image\/jpeg;base64,[\w+/=]+$/.test(p);
+let opt={};const shown=new Set,vis=r=>r.it.filter(i=>!i[4]||(i[4][0]==='!'?!opt[i[4].slice(1)]:opt[i[4]])),VR=()=>ROOMS.filter(r=>r.c);
+const seen=r=>vis(r).filter(i=>S.checks[ck(r.id,i[0])]||open(r.id,i[0]).length).length;
 
-function draw(){
-  const ds=defs(),dis=ready?'':'disabled';
-  $('n1').textContent=Object.values(S.checks).filter(c=>c.v).length;$('n2').textContent=ds.length;$('n3').textContent=ds.filter(d=>!d.done).length;
-  if(document.activeElement!==$('home'))$('home').value=S.meta.home?.name||'';
-  $('home').disabled=$('new').disabled=$('addroom').disabled=!ready;
-  $('rooms').innerHTML=rooms().map(([i,n])=>{const c=ds.filter(d=>d.room===i&&!d.done).length;return `<button data-room="${esc(i)}" aria-pressed="${i===room}">${esc(n)}${c?' '+c:''}</button>`}).join('');
-  $('rname').textContent=rname(room);
-  $('items').innerHTML=(rooms().find(r=>r[0]===room)?.[2]||[]).map(([k,n,h])=>{const v=S.checks[room+'-'+k]?.v;return `<li><div>${n}<small>${h}</small></div><div class="two"><button class="ok" data-k="${k}" data-v="ok" aria-pressed="${v==='ok'}" aria-label="${n} 정상" ${dis}>정상</button><button class="bad" data-k="${k}" data-v="bad" aria-pressed="${v==='bad'}" aria-label="${n} 하자" ${dis}>하자</button></div></li>`}).join('');
-  const show=only?ds.filter(d=>!d.done):ds;
-  $('list').innerHTML=show.map(d=>`<article class="${d.done?'fixed':''}"><div class="no">${esc(d.no)}</div><div><h3>${esc(rname(d.room))}${d.place?' · '+esc(d.place):''}</h3><p>${esc(d.what)}</p><p class="dim">${new Date(d.at).toLocaleDateString('ko-KR')} 기록${d.done?' · 보수 완료':''}</p>${d.photos?.length?`<div class="ph">${d.photos.map(p=>`<button data-big="${esc(store.src(p))}" aria-label="사진 크게 보기"><img src="${esc(store.src(p))}" alt="하자 사진" loading="lazy"></button>`).join('')}</div>`:''}<div class="acts"><button data-act="done" data-id="${esc(d.id)}" ${dis}>${d.done?'미완료로 되돌리기':'보수 완료'}</button><button data-act="edit" data-id="${esc(d.id)}" ${dis}>수정</button><button data-act="del" data-id="${esc(d.id)}" ${dis}>삭제</button></div></div></article>`).join('')||`<p class="empty">${ds.length?'보수가 남은 하자가 없습니다.':'아직 기록한 하자가 없습니다. 아래 버튼으로 첫 하자를 남겨 보세요.'}</p>`;
-  $('copy').disabled=!ds.length;$('exp').disabled=!ready;
-}
-function toast(t,u){clearTimeout(toast.t);undo=u||null;$('toast').hidden=false;$('toast').firstElementChild.textContent=t;$('toast').lastElementChild.hidden=!u;toast.t=setTimeout(()=>{$('toast').hidden=true;undo=null},7000)}
+const tx=(m,f)=>new Promise((ok,no)=>{const t=db.transaction('kv',m),r=f(t.objectStore('kv'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)});
+async function load(){db=await new Promise((ok,no)=>{const r=indexedDB.open('hajanote-dil',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});const k=await tx('readonly',s=>s.getAllKeys()),v=await tx('readonly',s=>s.getAll());k.forEach((x,n)=>{const[c,i]=x.split('/');if(S[c])S[c][i]=v[n]});
+  for(const d of Object.values(S.defects))d.t??='59A';for(const k in S.checks)if(!k.includes(':')){S.checks['59A:'+k]=S.checks[k];delete S.checks[k]}navigator.storage?.persist?.().catch(()=>{});const u=S.meta.unit;if(u&&PLANS[u.type]){type=u.type;mir=!!u.mir;opt=u.opt||{};ROOMS=PLANS[type].rooms}}
+async function put(c,i,v){const old=S[c][i];if(v)S[c][i]=v;else delete S[c][i];draw();try{await tx('readwrite',s=>v?s.put(v,c+'/'+i):s.delete(c+'/'+i));return true}catch{if(old)S[c][i]=old;else delete S[c][i];draw();toast('저장하지 못했습니다. 휴대폰 저장 공간을 확인해 주세요.');return false}}
+function toast(t,u){clearTimeout(toast.t);undo=u||null;const e=$('toast');e.firstElementChild.textContent=t;e.lastElementChild.hidden=!u;([...document.querySelectorAll('dialog[open]')].pop()||document.body).append(e);e.hidden=false;toast.t=setTimeout(()=>{e.hidden=true},6000)}
 $('toast').lastElementChild.onclick=()=>{const u=undo;undo=null;$('toast').hidden=true;u?.()};
 
-// 저장소: 이 브라우저(IndexedDB)
-function local(){let d;const tx=(m,f)=>new Promise((ok,no)=>{const t=d.transaction('kv',m),r=f(t.objectStore('kv'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)});return{
-  src:p=>/^data:image\/jpeg;base64,/.test(p)?p:'',
-  put:(c,i,v)=>tx('readwrite',s=>s.put(v,c+'/'+i)),del:(c,i)=>tx('readwrite',s=>s.delete(c+'/'+i)),
-  photo:b=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)}),drop:async()=>{},
-  replace:x=>tx('readwrite',s=>{s.clear();let r;for(const c in x)for(const i in x[c])r=s.put(x[c][i],c+'/'+i);return r||{}}),
-  load:async()=>{d=await new Promise((ok,no)=>{const r=indexedDB.open('hajanote',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
-    const ks=await tx('readonly',s=>s.getAllKeys()),vs=await tx('readonly',s=>s.getAll());ks.forEach((k,n)=>{const[c,i]=k.split('/');if(S[c])S[c][i]=vs[n]});navigator.storage?.persist?.().catch(()=>{})}}}
-let q=Promise.resolve();
-function put(c,i,v){const old=S[c][i];S[c]={...S[c]};if(v)S[c][i]=v;else delete S[c][i];draw();
-  const p=q.then(()=>v?store.put(c,i,v):store.del(c,i));q=p.catch(()=>{});
-  return p.then(()=>true,()=>{if(old)S[c][i]=old;else delete S[c][i];draw();toast('저장하지 못했습니다. 연결을 확인하고 다시 시도해 주세요.');return false})}
+function draw(){
+  const tot=ROOMS.reduce((n,r)=>n+vis(r).length,0),dn=ROOMS.reduce((n,r)=>n+seen(r),0),op=open2().length;
+  const u=S.meta.unit;$('ttl').textContent=u?`${u.dong}동 ${u.ho}호`:'디아이엘';$('sum').textContent=`${type}${mir?' 대칭':''} · 점검 ${dn}/${tot}`;$('all').textContent=op?`하자 ${op}건`:'하자 목록';$('mir').setAttribute('aria-pressed',mir);$('mir').textContent=mir?'기본형으로':'좌우 대칭';
+  const sl=$('chips').scrollLeft;$('chips').innerHTML=ROOMS.map(r=>{const o=open(r.id).length;return `<button data-r="${r.id}" aria-pressed="${r.id===sel}"><span>${r.n}</span><i class="${o?'bad':''}">${o?'하자 '+o:seen(r)+'/'+vis(r).length}</i></button>`}).join('');$('chips').scrollLeft=sl;
+  const r=R(sel);
+  $('body').innerHTML=r?`<h2>${r.n}</h2><div class="bar"><i style="width:${seen(r)/vis(r).length*100}%"></i></div><p>${vis(r).length}개 중 ${seen(r)}개 점검. 항목 이름을 누르면 확인 방법이 나옵니다.</p><ul class="its">${vis(r).map(([k,n,h,w])=>{const how=typeof w==='function'?w(type):w,star=how[0]==='*',up=shown.has(r.id+k),o=open(r.id,k).length,ok=!o&&S.checks[ck(r.id,k)];return `<li><div>${how?`<button class="nm" data-how="${k}" aria-expanded="${up}"><b>${n}</b>${star?'<em>놓치기 쉬움</em>':''}<small>${h}</small></button>`:`<b>${n}</b><small>${h}</small>`}</div><div class="two"><button class="ok" data-ok="${k}" aria-pressed="${!!ok}" aria-label="${n} 정상" ${ready?'':'disabled'}>정상</button><button class="no" data-no="${k}" aria-pressed="${!!o}" aria-label="${n} 하자" ${ready?'':'disabled'}>하자${o>1?' '+o:''}</button></div>${up?`<p class="how">${star?how.slice(1):how}</p>`:''}</li>`}).join('')}</ul><button class="main w" data-no="etc" ${ready?'':'disabled'}>목록에 없는 하자 기록</button>`
+  :`<h2>어느 방부터 볼까요?</h2><p style="margin-top:8px">도면에서 방을 누르면 점검 항목이 나옵니다. 하자를 기록하면 그 방 위에 번호 핀이 생기고, 핀을 누르면 내용을 볼 수 있습니다.</p><p style="margin-top:14px;font-size:14px">가구는 크기를 가늠하기 위한 예시이며, 벽은 안이 보이도록 낮게 잘랐습니다.</p><details class="prep"><summary>가져갈 준비물</summary><ul><li>계약서, 분양 카탈로그, 유상옵션 내역</li><li>줄자, 휴대폰 수평계 앱, 구슬이나 탁구공</li><li>손전등, 손거울, 카드나 동전</li><li>충전기(콘센트 확인), 1L 물통, 휴지</li><li>번호를 적을 스티커나 테이프, 펜</li><li>실내화, 장갑, 휴대폰 보조배터리</li></ul></details><details class="prep"><summary>점검 순서와 주의할 점</summary><ul><li>방마다 문, 창, 벽, 바닥 순서로 같은 방법을 반복하면 빠뜨리지 않습니다.</li><li>하자 자리에 번호 스티커를 붙이고 전체와 가까운 모습을 한 장씩 찍습니다.</li><li>보일러와 난방은 켤 수 없습니다. 난방과 온수는 입주 후에 확인하세요.</li><li>물은 담당자 허락을 받고 소량만 씁니다.</li><li>끝나면 접수 번호와 완료 화면을 캡처하고, 창문과 현관문을 잠근 뒤 불을 끕니다.</li></ul></details><details class="prep"><summary>개인정보와 이용 안내</summary><ul><li>동·호수, 기록, 사진은 이 기기에만 저장됩니다. 만든 사람을 포함해 누구에게도 전송되지 않습니다.</li><li>PDF와 백업 파일에는 동·호수와 집 사진이 들어 있습니다. 단체 채팅방에 올리지 말고 필요한 곳에만 보내세요.</li><li>함께 쓰는 기기라면 다 쓴 뒤 보고서 화면에서 기록을 모두 지우세요.</li><li>기록은 기기 고장이나 브라우저 정리로 사라질 수 있습니다. 중요한 기록은 PDF와 백업으로 따로 보관하세요.</li><li>입주민의 점검을 돕기 위한 무료 비공식 도구이며, 시공사나 분양사가 만든 것이 아닙니다. 도면은 단순하게 다시 그린 것이라 실제와 다를 수 있고, 점검 항목은 참고용입니다. 하자 여부와 보수 범위는 계약서와 관련 기준에 따라 정해집니다.</li></ul></details>`;
+  card();if($('ld').open)list();paint3()}
+const open2=()=>defs().filter(d=>!d.done);
+function pick(id){const was=sel;sel=id;if(pin&&S.defects[pin]?.room!==id)pin=null;draw();if(was!==id)$('body').scrollTop=0;const c=$('chips'),b=c.querySelector('[aria-pressed=true]');if(b)c.scrollTo({left:b.offsetLeft-c.offsetLeft-c.clientWidth/2+b.offsetWidth/2});focus()}
+$('chips').onclick=e=>{const b=e.target.closest('[data-r]');if(b)pick(b.dataset.r)};
+$('grip').onclick=()=>{const t=$('app').classList.toggle('tall');$('grip').setAttribute('aria-expanded',t)};
+$('body').onclick=e=>{const w=e.target.closest('[data-how]');if(w){const k=w.dataset.how,q=sel+k;shown.has(q)?shown.delete(q):shown.add(q);draw();return document.querySelector(`[data-how="${k}"]`)?.focus({preventScroll:true})}const o=e.target.closest('[data-ok]'),n=e.target.closest('[data-no]');
+  if(o){const k=o.dataset.ok,id=ck(sel,k);if(open(sel,k).length)return toast('이 항목에 남은 하자가 있습니다. 핀을 눌러 보수 완료로 바꾸면 정상으로 표시할 수 있습니다.');put('checks',id,S.checks[id]?null:{v:'ok'});document.querySelector(`[data-ok="${k}"]`)?.focus({preventScroll:true})}
+  if(n)form({room:sel,item:n.dataset.no})};
 
-async function shrink(f){const u=URL.createObjectURL(f);try{const m=new Image;m.src=u;await m.decode();const k=Math.min(1,1600/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(m.naturalWidth*k);c.height=Math.round(m.naturalHeight*k);c.getContext('2d').drawImage(m,0,0,c.width,c.height);return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error()),'image/jpeg',.82))}finally{URL.revokeObjectURL(u)}}
-const fail=t=>{$('err').hidden=!t;$('err').textContent=t||''};
-function drawPics(){$('fph').innerHTML=pics.map((p,n)=>`<div><img src="${esc(p.url)}" alt="첨부 사진 ${n+1}"><button type="button" data-rm="${n}">빼기</button></div>`).join('')}
-function openForm(d={}){edit=d.id||null;$('dt').textContent=edit?'하자 수정하기':'하자 기록하기';$('froom').innerHTML=rooms().map(([i,n])=>`<option value="${esc(i)}">${esc(n)}</option>`).join('');$('froom').value=d.room||room;$('fplace').value=d.place||'';$('fwhat').value=d.what||'';$('fphoto').value='';pics=(d.photos||[]).map(p=>({ref:p,url:store.src(p)}));fail();drawPics();if(!$('dlg').open)$('dlg').showModal()}
-function closeForm(){pics.forEach(p=>p.blob&&URL.revokeObjectURL(p.url));pics=[];$('dlg').close()}
-$('dlg').addEventListener('cancel',e=>{e.preventDefault();if(!busy)closeForm()});
-$('cancel').onclick=closeForm;
-$('fphoto').onchange=async e=>{fail();const fs=[...e.target.files];e.target.value='';$('save').disabled=true;for(const f of fs){try{const b=await shrink(f);pics.push({blob:b,url:URL.createObjectURL(b)})}catch{fail('열 수 없는 사진이 있어 제외했습니다. JPG나 PNG로 다시 시도해 주세요.')}}$('save').disabled=false;drawPics()};
-$('fph').onclick=e=>{const n=e.target.dataset.rm;if(n!=null){const[p]=pics.splice(n,1);if(p.blob)URL.revokeObjectURL(p.url);drawPics()}};
-$('form').onsubmit=async e=>{e.preventDefault();if(busy)return;const what=$('fwhat').value.trim();if(!what)return fail('증상을 적어 주세요.');
-  busy=true;$('save').disabled=$('cancel').disabled=true;$('save').textContent='저장 중';fail();
-  try{for(const p of pics)if(!p.ref)p.ref=await store.photo(p.blob);
-    const old=edit&&S.defects[edit],refs=pics.map(p=>p.ref);
-    const v={no:old?old.no:Math.max(0,...defs().map(d=>d.no))+1,room:$('froom').value,place:$('fplace').value.trim(),what,photos:refs,done:old?!!old.done:false,at:old?old.at:Date.now()};
-    if(!await put('defects',edit||uid(),v))throw 0;
-    (old?.photos||[]).filter(p=>!refs.includes(p)).forEach(p=>store.drop(p).catch(()=>{}));
-    toast(v.no+'번 하자를 저장했습니다.');closeForm()
-  }catch{fail('저장하지 못했습니다. 입력한 내용은 그대로 있으니 다시 시도해 주세요.')}
-  finally{busy=false;$('save').disabled=$('cancel').disabled=false;$('save').textContent='저장'}};
+function card(){const d=pin&&S.defects[pin];$('card').hidden=!d||!!moving;$('move').hidden=!moving;if(!d)return;const p=(d.photos||[]).find(okp);
+  $('card').innerHTML=`${p?`<img src="${p}" alt="하자 사진">`:'<span></span>'}<div><h3>${esc(d.no)}번 ${esc(R(d.room)?.n)} ${esc(iname(d))}</h3><p>${esc(d.what)}</p><small>${esc(d.place||'')}${d.place?' · ':''}${d.done?'보수 완료':'보수 전'}${d.photos?.length>1?' · 사진 '+d.photos.length+'장':''}</small></div><button class="x" data-c="x" aria-label="닫기">닫기</button><div class="acts"><button data-c="edit">자세히·수정</button>${R(d.room)?.c?'<button data-c="move">위치 옮기기</button>':''}<button data-c="done">${d.done?'보수 전으로':'보수 완료'}</button></div>`}
+$('card').onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c,d=S.defects[pin];if(!c||!d)return;if(c==='x'){pin=null;draw()}if(c==='edit')form({id:pin,...d});if(c==='move'){moving=pin;sel=d.room;draw();focus()}if(c==='done')put('defects',pin,{...d,done:!d.done})};
+$('nomove').onclick=()=>{moving=null;draw()};
 
-$('rooms').onclick=e=>{const b=e.target.closest('[data-room]');if(b){room=b.dataset.room;const x=$('rooms').scrollLeft;draw();$('rooms').scrollLeft=x}};
-$('items').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const id=room+'-'+b.dataset.k,v=b.dataset.v,was=S.checks[id]?.v;put('checks',id,was===v?null:{v});
-  document.querySelector(`#items [data-k="${b.dataset.k}"][data-v="${v}"]`)?.focus();
-  if(v==='bad'&&was!=='bad')openForm({room,place:rooms().find(r=>r[0]===room)[2].find(i=>i[0]===b.dataset.k)[1]})};
-$('addroom').onclick=()=>{$('roomform').hidden=!$('roomform').hidden;if(!$('roomform').hidden)$('newroom').focus()};
-$('roomform').onsubmit=async e=>{e.preventDefault();const name=$('newroom').value.trim();if(!name)return;const id='r'+uid();if(await put('rooms',id,{name,at:Date.now()})){room=id;$('newroom').value='';$('roomform').hidden=true;draw()}};
-$('home').onchange=e=>put('meta','home',{name:e.target.value.trim()});
-$('new').onclick=()=>openForm();
-const tab=n=>{$('v1').hidden=n!==1;$('v2').hidden=n!==2;$('t1').setAttribute('aria-pressed',n===1);$('t2').setAttribute('aria-pressed',n===2)};
-$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
-$('left').onclick=()=>{only=!only;$('left').setAttribute('aria-pressed',only);$('left').textContent=only?'전체 보기':'보수 남은 것만';draw()};
-$('list').onclick=e=>{const g=e.target.closest('[data-big]');if(g){$('big').firstElementChild.src=g.dataset.big;return $('big').showModal()}
-  const b=e.target.closest('[data-act]');if(!b)return;const id=b.dataset.id,d=S.defects[id];if(!d)return;
-  if(b.dataset.act==='edit')openForm({id,...d});
-  if(b.dataset.act==='done')put('defects',id,{...d,done:!d.done});
-  if(b.dataset.act==='del'){let back=false;put('defects',id,null).then(ok=>{if(!ok)return;toast(d.no+'번 하자를 삭제했습니다.',()=>{back=true;put('defects',id,d)});setTimeout(()=>{if(!back)(d.photos||[]).forEach(p=>store.drop(p).catch(()=>{}))},9000)})}};
-$('big').lastElementChild.onclick=()=>$('big').close();
-$('copy').onclick=async()=>{const ds=defs().filter(d=>!only||!d.done),t=`[하자 접수] ${S.meta.home?.name||''}`.trim()+`\n총 ${ds.length}건\n\n`+ds.map(d=>`${d.no}. ${rname(d.room)}${d.place?' / '+d.place:''}\n   ${d.what}${d.photos?.length?` (사진 ${d.photos.length}장)`:''}${d.done?' [보수 완료]':''}`).join('\n');
-  try{await navigator.clipboard.writeText(t);toast('복사했습니다. 문자나 카톡에 붙여 넣으세요.')}catch{$('out').hidden=false;$('out').value=t;$('out').select();toast('아래 글을 길게 눌러 복사해 주세요.')}};
+// 새 핀 자리: 방 이름 근처에서 겹치지 않게
+function spot(r){if(!r.c)return null;const u=defs().filter(d=>d.room===r.id&&d.pos).map(d=>d.pos),b=r.rc.find(q=>r.c[0]>=q[0]&&r.c[0]<=q[2]&&r.c[1]>=q[1]&&r.c[1]<=q[3])||r.rc[0];
+  for(const[a,c]of[[0,0],[30,-4],[-30,-4],[0,-32],[30,-34],[-30,-34],[0,32],[30,32],[-30,32]]){const p=[Math.min(b[2]-12,Math.max(b[0]+12,r.c[0]+a)),Math.min(b[3]-10,Math.max(b[1]+12,r.c[1]+c))];if(!u.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<16))return p}
+  return[b[0]+12+Math.random()*(b[2]-b[0]-24),b[1]+12+Math.random()*(b[3]-b[1]-24)]}
 
-$('exp').onclick=async()=>{const n=new Date,f=new File([JSON.stringify({app:'hajanote',v:1,data:S})],`hajanote-${n.getFullYear()}${String(n.getMonth()+1).padStart(2,0)}${String(n.getDate()).padStart(2,0)}.json`,{type:'application/json'});
-  if(navigator.canShare?.({files:[f]})){try{return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}}
-  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
-$('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!ready)return;
-  const o=x=>x&&typeof x==='object'&&!Array.isArray(x);let x;
-  try{const j=JSON.parse(await f.text());if(j.app!=='hajanote'||!Object.keys(S).every(c=>o(j.data?.[c])&&Object.values(j.data[c]).every(o)))throw 0;
-    x={};for(const c in S)x[c]=j.data[c];
-    for(const d of Object.values(x.defects))if(!Number.isFinite(d.no)||!Number.isFinite(d.at)||typeof d.what!=='string'||!Array.isArray(d.photos))throw 0;
-  }catch{return toast('하자노트 백업 파일이 아니거나 손상된 파일입니다.')}
-  if((Object.keys(S.defects).length||Object.keys(S.checks).length)&&!confirm('지금 이 기기에 있는 기록을 지우고 백업 내용으로 바꿀까요?'))return;
-  try{await store.replace(x);Object.assign(S,x);room='ent';draw();toast('백업을 불러왔습니다.')}catch{toast('불러오지 못했습니다. 저장 공간을 확인해 주세요.')}};
+async function shrink(f){const u=URL.createObjectURL(f);try{const m=new Image;m.src=u;await m.decode();const k=Math.min(1,1600/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(m.naturalWidth*k);c.height=Math.round(m.naturalHeight*k);c.getContext('2d').drawImage(m,0,0,c.width,c.height);const s=c.toDataURL('image/jpeg',.82);if(!okp(s))throw 0;return s}finally{URL.revokeObjectURL(u)}}
+let dt=0;const drop=()=>{clearTimeout(dt);delete S.draft.x;tx('readwrite',s=>s.delete('draft/x')).catch(()=>{})},keep=()=>{if(!$('dlg').open||busy)return;clearTimeout(dt);const v={t:type,id:edit,room:cur.room,item:cur.item,no:cur.no||null,what:$('fwhat').value,place:$('fplace').value,photos:[...pics]};S.draft.x=v;tx('readwrite',s=>s.put(v,'draft/x')).catch(()=>{})};
+$('form').addEventListener('input',e=>{if(e.target.type!=='file'){clearTimeout(dt);dt=setTimeout(keep,250)}});document.addEventListener('visibilitychange',()=>{if(document.hidden)keep()});addEventListener('pagehide',keep);
+const fail=t=>{$('err').hidden=!t;$('err').textContent=t||''};let cur={};
+const dp=()=>{$('fph').innerHTML=pics.map((p,n)=>`<div><img src="${p}" alt="첨부 사진 ${n+1}"><button type="button" data-rm="${n}">빼기</button></div>`).join('')};
+function form(d){edit=d.id||null;cur=d;$('dt').textContent=edit?`${d.no}번 하자`:'하자 기록';$('dwhere').textContent=`${R(d.room).n} · ${iname(d)}`;$('fwhat').value=d.what||'';$('fplace').value=d.place||'';pics=(d.photos||[]).filter(okp);$('save').textContent=R(d.room).c?'저장하고 도면에 표시':'저장';fail();dp();if($('ld').open)$('ld').close();if(!$('dlg').open)$('dlg').showModal()}
+$('cancel').onclick=()=>{if(!busy){$('dlg').close();drop()}};$('dlg').addEventListener('cancel',e=>{e.preventDefault();$('cancel').click()});
+$('fphoto').onchange=async e=>{const fs=[...e.target.files];e.target.value='';fail();busy=true;$('save').disabled=true;for(const f of fs)try{pics.push(await shrink(f))}catch{fail('열 수 없는 사진은 제외했습니다. JPG나 PNG로 다시 시도해 주세요.')}busy=false;$('save').disabled=false;dp();keep()};
+$('fph').onclick=e=>{const n=e.target.dataset.rm;if(n!=null){pics.splice(n,1);dp();keep()}};
+$('form').onsubmit=async e=>{e.preventDefault();if(busy)return;const what=$('fwhat').value.trim();if(!what){fail('증상을 적어 주세요.');return $('fwhat').focus()}
+  busy=true;$('save').disabled=true;const old=edit&&S.defects[edit],r=R(cur.room),id=edit||uid(),v={t:type,no:old?old.no:Math.max(0,...defs().map(d=>d.no))+1,room:r.id,item:cur.item,what,place:$('fplace').value.trim(),photos:[...pics],done:!!old?.done,at:old?.at||Date.now(),pos:old?.pos||spot(r)};
+  const ok=await put('defects',id,v);busy=false;$('save').disabled=false;if(!ok)return fail('저장하지 못했습니다. 사진 수를 줄이거나 저장 공간을 확인해 주세요.');
+  $('dlg').close();drop();if(!old){put('checks',ck(r.id,cur.item),null);toast(r.c?`${v.no}번 핀을 ${r.n}에 표시했습니다.`:`${v.no}번 하자를 저장했습니다. 집 전체 하자는 목록과 보고서에 나옵니다.`)}$('app').classList.remove('tall');$('grip').setAttribute('aria-expanded',false);pin=old?id:null;pick(r.id)};
 
-function tips(){const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
-  if(app)return;const kakao=/KAKAOTALK/i.test(ua),inapp=kakao||/NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua);
-  if(inapp){$('tiptext').textContent='앱 안에서 열린 화면입니다. 기록이 따로 저장되니 Safari 같은 기본 브라우저에서 열어 주세요.';if(kakao){$('tiplink').hidden=false;$('tiplink').textContent='기본 브라우저로 열기';$('tiplink').href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}}
-  else if(ios)$('tiptext').textContent='기록하기 전에 공유 버튼을 눌러 "홈 화면에 추가"한 뒤, 홈 화면 아이콘으로 열어 주세요. Safari에서만 쓰면 오래 열지 않았을 때 기록이 지워질 수 있고, Safari에서 쓴 기록은 홈 화면 앱으로 넘어가지 않습니다.';
-  else return;$('tip').hidden=false}
-$('tipx').onclick=()=>{$('tip').hidden=true};
+function list(){const all=defs(),ds=only?all.filter(d=>!d.done):all;$('lst').innerHTML=`<div class="row top"><h2 id="lh">하자 목록</h2><button data-l="close">닫기</button></div>${all.length?`<div class="row"><button data-l="only" aria-pressed="${only}">${only?'전체 보기':'보수 남은 것만'}</button><button data-l="copy">문구 복사</button></div><textarea id="out" class="f" rows="6" readonly hidden style="margin-top:10px" aria-label="접수용 문구"></textarea><br>`:''}${ds.map(d=>`<article><h3>${esc(d.no)}번 ${esc(R(d.room)?.n)} ${esc(iname(d))}</h3><p>${esc(d.what)}</p><small>${esc(d.place||'')}${d.place?' · ':''}${new Date(d.at).toLocaleDateString('ko-KR')}${d.done?' · 보수 완료':''}</small>${d.photos?.some(okp)?`<div class="ph">${d.photos.filter(okp).map(p=>`<img src="${p}" alt="하자 사진" loading="lazy">`).join('')}</div>`:''}<div class="acts"><button data-l="show" data-id="${esc(d.id)}">${R(d.room)?.c?'도면에서 보기':'요약 보기'}</button><button data-l="edit" data-id="${esc(d.id)}">수정</button><button data-l="del" data-id="${esc(d.id)}">삭제</button></div></article>`).join('')||`<p>${all.length?'보수가 남은 하자가 없습니다.':'아직 기록한 하자가 없습니다. 방을 고르고 항목 옆의 하자를 눌러 주세요.'}</p>`}`}
+$('all').onclick=()=>{list();$('ld').showModal()};
+$('lst').onclick=async e=>{const b=e.target.closest('[data-l]');if(!b)return;const a=b.dataset.l,id=b.dataset.id,d=S.defects[id];
+  if(a==='close')$('ld').close();if(a==='only'){only=!only;list()}if(a==='show'&&d){$('ld').close();pin=id;pick(d.room)}if(a==='edit'&&d)form({id,...d});
+  if(a==='del'&&d&&await put('defects',id,null)){if(pin===id)pin=null;draw();toast(d.no+'번 하자를 삭제했습니다.',()=>put('defects',id,d))}
+  if(a==='copy'){const ds=defs().filter(d=>!only||!d.done),t=`[하자 접수] 총 ${ds.length}건\n\n`+ds.map(d=>`${d.no}. ${R(d.room)?.n} / ${iname(d)}${d.place?' / '+d.place:''}\n   ${d.what}${d.photos?.length?` (사진 ${d.photos.length}장)`:''}${d.done?' [보수 완료]':''}`).join('\n');try{await navigator.clipboard.writeText(t);toast('복사했습니다. 문자나 카톡에 붙여 넣으세요.')}catch{$('out').hidden=false;$('out').value=t;$('out').select()}}};
 
-const say=t=>$('state').textContent=t;
-(async()=>{store=local();draw();tips();
-  try{await store.load();ready=true;say('이 기기에만 저장됩니다.')}catch{say('저장소를 열지 못했습니다. 개인정보 보호 브라우징을 끄고 다시 열어 주세요.')}
-  draw();
-  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})})();
+function scene(){
+const T=THREE,ren=new T.WebGLRenderer({antialias:true,alpha:true}),stage=$('stage');ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputEncoding=T.sRGBEncoding;ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;ren.shadowMap.autoUpdate=false;ren.shadowMap.needsUpdate=true;stage.prepend(ren.domElement);
+const sc=new T.Scene,cam=new T.PerspectiveCamera(28,1,1,100);
+sc.add(new T.HemisphereLight('#fff8ee','#cdb398',.7));const sun=new T.DirectionalLight('#ffe6c4',.6);sun.position.set(-7,12,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=4;sun.shadow.bias=-.0006;sun.shadow.normalBias=.02;Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:32});sc.add(sun);
+let wd=new T.Group,K=1,M=1,CX=0,CY=0,hw=5,hd=5,floors=[],lab=[];sc.add(wd);const X=x=>M*(x-CX)*K,Z=y=>(y-CY)*K;
+const col=c=>new T.Color(c).convertSRGBToLinear(),L=c=>new T.MeshLambertMaterial({color:col(c)});
+const white=L('#fffaf2'),cap=L('#8b6f5b'),glass=new T.MeshLambertMaterial({color:col('#d6e6e4'),transparent:true,opacity:.42}),wood=L('#7b5236'),metal=L('#5d4c42');
+const box=(x1,y1,x2,y2,b,h,m,sh=true)=>{const o=new T.Mesh(new T.BoxGeometry((x2-x1)*K,h,(y2-y1)*K),m);o.position.set(X((x1+x2)/2),b+h/2,Z((y1+y2)/2));o.castShadow=sh;o.receiveShadow=true;wd.add(o);return o};
+function tex(k){const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');let q=7;const rnd=()=>(q=q*16807%2147483647)/2147483647;
+  if(k==='wood'){const s=['#b98a5e','#b08055','#c0936a','#a97a50'];for(let r=0;r<8;r++)for(let i=-1;i<2;i++){const x=i*256+(r%2)*128,y=r*64;g.save();g.beginPath();g.rect(x,y,255,63);g.clip();g.fillStyle=s[(r*3+i+5)%4];g.fillRect(x,y,256,64);g.strokeStyle='#7d53321f';g.lineWidth=2;for(let n=0;n<5;n++){const h=y+rnd()*64;g.beginPath();g.moveTo(x,h);g.bezierCurveTo(x+80,h+rnd()*12-6,x+170,h+rnd()*12-6,x+256,h);g.stroke()}g.restore()}}
+  else{g.fillStyle=k==='tile'?'#c3b19d':'#b3a18e';g.fillRect(0,0,512,512);for(let a=0;a<2;a++)for(let b=0;b<2;b++){g.save();g.beginPath();g.rect(a*256+3,b*256+3,250,250);g.clip();g.fillStyle=k==='tile'?'#efe6da':'#dccfbf';g.fill();g.strokeStyle=k==='tile'?'#c9b39b66':'#a8937d55';for(let n=0;n<4;n++){g.lineWidth=1+rnd()*3;const x=a*256+rnd()*256,y=b*256+rnd()*256;g.beginPath();g.moveTo(x,b*256);g.bezierCurveTo(x+60,y,x-50,y+40,x+90*rnd(),b*256+256);g.stroke()}g.restore()}}
+  const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.encoding=T.sRGBEncoding;t.anisotropy=4;return t}
+const TX={wood:tex('wood'),tile:tex('tile'),stone:tex('stone')};
+const wm=[white,white,cap,white,white,white];
+function build(){
+wd.traverse(o=>{o.geometry?.dispose();if(o.userData.r)o.material.dispose()});sc.remove(wd);wd=new T.Group;sc.add(wd);floors=[];const P=PLANS[type],b0=P.b;K=P.K;M=mir?-1:1;CX=(b0[0]+b0[2])/2;CY=(b0[1]+b0[3])/2;hw=(b0[2]-b0[0])/2*K;hd=(b0[3]-b0[1])/2*K;
+P.rooms.forEach(r=>r.rc.forEach(([a,b,c,d])=>{const g=new T.PlaneGeometry((c-a)*K,(d-b)*K),u=g.attributes.uv;for(let n=0;n<u.count;n++)u.setXY(n,(u.getX(n)*(c-a)+a)*K/1.4,(u.getY(n)*(d-b)-d)*K/1.4);
+  const m=new T.Mesh(g,new T.MeshLambertMaterial({map:TX[opt.tile&&(r.id==='liv'||r.id==='kit')?'stone':r.mat]}));m.rotation.x=-Math.PI/2;m.position.set(X((a+c)/2),r.mat==='wood'?.03:.01,Z((b+d)/2));m.receiveShadow=true;m.userData.r=r.id;wd.add(m);floors.push(m);box(a-5,b-5,c+5,d+5,-.25,.24,cap)}));
+for(const v of P.voids)box(...v,-.25,.24,cap);
+for(const[x1,y1,x2,y2,t,...o]of P.walls){const h=y1===y2,h2=t/2,seg=(a,b,z,H,m)=>h?box(a,y1-h2,b,y1+h2,z,H,m):box(x1-h2,a,x1+h2,b,z,H,m),thin=(a,b,z,H,m,w)=>h?box(a,y1-w,b,y1+w,z,H,m,false):box(x1-w,a,x1+w,b,z,H,m,false);
+  let p=(h?x1:y1)-h2;const end=(h?x2:y2)+h2;
+  for(const[k,a,b]of o){seg(p,a,0,H,wm);p=b;
+    if(k==='g'||k==='a'){seg(a,b,0,.55,wm);if(k==='g'){thin(a,b,.55,H-.6,glass,1);thin((a+b)/2-1,(a+b)/2+1,.55,H-.55,metal,2)}else for(let n=0;n<5;n++)thin(a,b,.6+n*.13,.06,metal,2);thin(a,b,H-.05,.05,metal,2)}
+    if(k==='f'){thin(a,(a+b)/2-.5,.01,H-.04,wood,1.5);thin((a+b)/2+.5,b,.01,H-.04,wood,1.5)}
+    if(k==='s'){thin(a,b,.02,H-.07,glass,1);thin(a,b,0,.04,metal,3);thin(a,b,H-.05,.05,metal,2);thin((a+b)/2-1,(a+b)/2+1,0,H,metal,2)}}
+  seg(p,end,0,H,wm)}
+for(const[x,y,l,a,m]of P.doors){const g=new T.Group,d=new T.Mesh(new T.BoxGeometry(l*K,H-.02,.045),m?metal:wood);d.position.set(l*K/2,H/2,0);d.castShadow=true;g.add(d);g.position.set(X(x),0,Z(y));g.rotation.y=-(mir?180-a:a)*Math.PI/180;wd.add(g)}
+for(const[a,b,c,d,h,co,z=0]of P.furn)box(a,b,c,d,z+.03,h,L(co));
+box(...P.glass,.03,1.2,glass,false);
+const ar=new T.Mesh(new T.ConeGeometry(.22,.46,3),L('#74202f'));ar.rotation.set(Math.PI/2,0,0);ar.position.set(X(P.gate[0]),.15,Z(P.gate[1]));wd.add(ar);ren.shadowMap.needsUpdate=true;labels();near=null;ask()}
+const gr=new T.Mesh(new T.PlaneGeometry(60,60),new T.ShadowMaterial({opacity:.22}));gr.rotation.x=-Math.PI/2;gr.position.y=-.26;gr.receiveShadow=true;sc.add(gr);
+
+const area=r=>r.rc.reduce((n,q)=>n+(q[2]-q[0])*(q[3]-q[1]),0);
+function labels(){$('labels').innerHTML=VR().map(r=>`<span>${r.n}</span>`).join('')+'<span class="door">들어오는 문</span>';
+lab=[...$('labels').children].map((e,i)=>({e,r:VR()[i],p:VR()[i]?new T.Vector3(X(VR()[i].c[0]),.03,Z(VR()[i].c[1])):new T.Vector3(X(PLANS[type].gate[0]),.1,Z(PLANS[type].gate[2]))}));lab.forEach(l=>{l.w=l.e.offsetWidth;l.a=l.r?area(l.r):1e9})}
+const HOME={yaw:-.26,pit:1.08,zoom:1,x:0,z:0},FLAT={yaw:0,pit:1.5607,zoom:1,x:0,z:0};let s={...HOME},t={...HOME},raf=0,near=false,pl=[];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,ask=()=>{raf=raf||requestAnimationFrame(tick)};
+const SVG=c=>`<svg viewBox="0 0 36 44" aria-hidden="true"><path d="M18 43C14 35 2 29 2 17a16 16 0 0 1 32 0c0 12-12 18-16 26z" fill="${c}" stroke="#fff" stroke-width="2"/></svg>`;
+function pins(){const a=[];for(const r of VR()){const ds=defs().filter(d=>d.room===r.id),op=ds.filter(d=>!d.done);if(near&&r.id===sel||op.length===1&&!near)(near?ds:op).forEach(d=>a.push({d,n:d.no,at:d.pos||r.c}));else if(op.length>1)a.push({g:r.id,n:op.length+'건',at:op[0].pos||r.c});else if(op.length)a.push({d:op[0],n:op[0].no,at:op[0].pos||r.c})}
+  $('pins').innerHTML=a.map(q=>q.d?`<button data-p="${esc(q.d.id)}" class="${q.d.id===pin?'sel':''}" aria-label="${esc(q.n)}번 하자, ${esc(R(q.d.room).n)} ${esc(iname(q.d))}">${SVG(q.d.done?'#7d7a5c':'#a3262f')}<b>${esc(q.n)}</b></button>`:`<button data-g="${q.g}" aria-label="${R(q.g).n} 하자 ${q.n}">${SVG('#a3262f')}<b style="font-size:13px">${q.n}</b></button>`).join('');
+  pl=[...$('pins').children].map((e,i)=>({e,p:new T.Vector3(X(a[i].at[0]),.05,Z(a[i].at[1]))}))}
+$('pins').onclick=e=>{const b=e.target.closest('button');if(!b||moving)return;if(b.dataset.g)pick(b.dataset.g);else{pin=b.dataset.p;pick(S.defects[pin].room)}};
+function tick(){raf=0;let mv=false;for(const k in s){const d=t[k]-s[k];if(Math.abs(d)>.0008&&!calm){s[k]+=d*.18;mv=true}else s[k]=t[k]}
+  const w=stage.clientWidth,h=stage.clientHeight,f=Math.tan(14*Math.PI/180),dist=Math.max(hw*1.42/f/(w/h),hd*1.28/f)/s.zoom,cp=Math.cos(s.pit);cam.position.set(s.x+Math.sin(s.yaw)*cp*dist,Math.sin(s.pit)*dist,s.z+Math.cos(s.yaw)*cp*dist);cam.lookAt(s.x,0,s.z);cam.updateMatrixWorld();
+  const nr=s.zoom>1.3;if(nr!==near){near=nr;pins()}ren.render(sc,cam);
+  const at=p=>{const v=p.clone().project(cam);return[(v.x+1)/2*w,(1-v.y)/2*h]};
+  const put2=[],od=lab.map(l=>({l,q:l.r?open(l.r.id).length:0})).sort((a,b)=>(b.l.r?.id===sel)-(a.l.r?.id===sel)||(b.q>0)-(a.q>0)||b.l.a-a.l.a);
+  for(const{l,q}of od){let[x,y]=at(l.p);y+=q?13:0;const hit=put2.some(o=>Math.abs(o[0]-x)<(o[2]+l.w)/2-3&&Math.abs(o[1]-y)<19);l.e.style.visibility=hit?'hidden':'';if(!hit)put2.push([x,y,l.w]);l.e.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`}
+  for(const{e,p}of pl){const[x,y]=at(p);e.style.transform=`translate(${x-22}px,${y-48}px)`}
+  if(mv)ask()}
+stage.onscroll=()=>{stage.scrollLeft=stage.scrollTop=0};const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();ask()});ro.observe(stage);
+const mode=f=>{$('flat').textContent=f?'입체로':'평면으로';$('flat').setAttribute('aria-pressed',f)};let fl=false;
+paint3=()=>{floors.forEach(m=>{const on=m.userData.r===sel;m.material.color.set(on?'#ffd08a':'#ffffff');m.material.emissive.set(on?'#5a3208':'#000000')});lab.forEach(l=>l.e.classList.toggle('on',!!l.r&&l.r.id===sel));$('home').hidden=!sel;pins();ask()};
+focus=()=>{const r=R(sel);if(!r)return;if(!r.c){t={...(fl?FLAT:HOME)};return ask()}t.zoom=Math.max(t.zoom,1.7);if(!fl)t.pit=1.24;t.x=X(r.c[0])*.9;t.z=Z(r.c[1])*.9+(pin?.9:0);ask()};
+$('home').onclick=()=>{sel=pin=moving=null;t={...(fl?FLAT:HOME)};draw()};$('flat').onclick=()=>{fl=!fl;t={...t,yaw:fl?0:HOME.yaw,pit:fl?FLAT.pit:sel?1.24:HOME.pit};mode(fl);ask()};
+const ps=new Map;let moved=0,gap=0;const cv=ren.domElement,span=()=>{const[a,b]=[...ps.values()];return Math.hypot(a.x-b.x,a.y-b.y)},zoom=z=>{t.zoom=Math.min(3.4,Math.max(.8,z));if(t.zoom<1.05)t.x=t.z=0};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);if(!ps.size)moved=0;ps.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ps.size===2){gap=span();moved=99}};
+cv.onpointermove=e=>{const p=ps.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+  if(ps.size===2){const n=span();if(gap>0)zoom(t.zoom*n/gap);gap=n}else if(ps.size===1){moved+=Math.abs(dx)+Math.abs(dy);if(moved>6){t.yaw-=dx*.008;t.pit=Math.min(1.5607,Math.max(.45,t.pit+dy*.006));fl=t.pit>1.5;mode(fl)}}ask()};
+cv.onpointerup=e=>{if(!ps.delete(e.pointerId)||moved>6)return;const r=cv.getBoundingClientRect(),rc=new T.Raycaster;rc.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);const h=rc.intersectObjects(floors)[0];if(!h)return;
+  if(moving){const d=S.defects[moving];if(h.object.userData.r!==d.room)return toast(R(d.room).n+' 안쪽을 눌러 주세요.');const id=moving;moving=null;return put('defects',id,{...d,pos:[M*h.point.x/K+CX,h.point.z/K+CY]})}
+  pin=null;pick(h.object.userData.r)};
+cv.onpointercancel=e=>ps.delete(e.pointerId);
+rebuild=()=>{build();t.x=t.z=0;draw();if(sel)focus()};
+// 보고서용: 위에서 본 도면과 번호 자리
+snap=(w,h)=>{const o=ren.getPixelRatio(),f=Math.tan(14*Math.PI/180),d=Math.max(hw*1.09/f/(w/h),hd*1.09/f);ren.setPixelRatio(1);ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cam.position.set(0,d,.001*d);cam.lookAt(0,0,0);cam.updateMatrixWorld();
+  const k=floors.map(m=>[m.material.color.getHex(),m.material.emissive.getHex()]);floors.forEach(m=>{m.material.color.set('#fff');m.material.emissive.set('#000')});ren.render(sc,cam);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(ren.domElement,0,0);floors.forEach((m,i)=>{m.material.color.setHex(k[i][0]);m.material.emissive.setHex(k[i][1])});
+  const at=(x,y)=>{const v=new T.Vector3(X(x),.05,Z(y)).project(cam);return[(v.x+1)/2,(1-v.y)/2]},r={c,rooms:VR().map(r=>[r.n,...at(...r.c)]),pins:defs().filter(d=>R(d.room)?.c).map(d=>[d.no,...at(...(d.pos||R(d.room).c)),d.done])};
+  ren.setPixelRatio(o);ren.setSize(stage.clientWidth,stage.clientHeight,false);cam.aspect=stage.clientWidth/stage.clientHeight;cam.updateProjectionMatrix();ask();return r};
+build();
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(t.zoom*Math.exp(-e.deltaY*.001));ask()},{passive:false});
 }
-</script>
-</body>
-</html>
+try{scene();$('msg').hidden=true}catch(e){console.error(e);$('labels').hidden=true;$('msg').textContent='이 기기에서는 입체 도면을 열 수 없습니다. 아래에서 방을 골라 주세요.'}
+draw();
+// 우리 집 정보
+const wd84=()=>{const b=document.querySelector('[name=ty]:checked')?.value==='84B',e=$('op_ward');if(e){e.closest('label').hidden=b}};$('tys').onchange=()=>wd84();
+function tip(){const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(app)return;const k=/KAKAOTALK/i.test(ua),ia=k||/NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua);
+  if(ia){$('tipt').textContent='다른 앱 안에서 열린 화면입니다. 여기서 쓴 기록은 Safari에서 보이지 않으니 기본 브라우저에서 열어 주세요.';if(k){$('tipa').hidden=false;$('tipa').href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}}
+  else if(ios)$('tipt').textContent='오래 보관하려면 먼저 Safari의 공유 버튼에서 "홈 화면에 추가"를 누르고, 홈 화면 아이콘으로 열어 시작하세요. Safari에서 쓴 기록은 홈 화면 앱으로 옮겨지지 않습니다.';else return;$('tip').hidden=false}
+async function oldNote(){try{if(!(await indexedDB.databases()).some(d=>d.name==='hajanote'))return;const d=await new Promise((ok,no)=>{const r=indexedDB.open('hajanote');r.onsuccess=()=>ok(r.result);r.onerror=no});const n=d.objectStoreNames.contains('kv')?await new Promise(ok=>{const r=d.transaction('kv').objectStore('kv').count();r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(0)}):0;d.close();$('oldn').hidden=!n}catch{}}
+function setup(){tip();oldNote();const u=S.meta.unit;$('dong').value=u?.dong||'';$('ho').value=u?.ho||'';$('tys').innerHTML=['59A','59B','84A','84B'].map(t=>`<label><input type="radio" name="ty" id="ty${t}" value="${t}" ${PLANS[t]?'':'disabled'} ${u?.type===t?'checked':''}>${t}<small>${PLANS[t]?PLANS[t].rooms.length-1+'개 공간':'도면 준비 중'}</small></label>`).join('');$('ops').innerHTML=OPTS.map(([k,n])=>`<label><input type="checkbox" id="op_${k}" ${opt[k]?'checked':''}>${n}</label>`).join('');wd84();$(mir?'mi1':'mi0').checked=true;$('suerr').hidden=true;if(!$('su').open)$('su').showModal()}
+$('unit').onclick=()=>{if(ready)setup()};$('su').addEventListener('cancel',e=>{if(!S.meta.unit)e.preventDefault()});
+for(const i of['dong','ho'])$(i).oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'')};
+$('suf').onsubmit=async e=>{e.preventDefault();const t=document.querySelector('[name=ty]:checked')?.value,dong=$('dong').value,ho=$('ho').value;if(!t||!dong||!ho){$('suerr').hidden=false;$('suerr').textContent='동, 호수, 타입을 모두 골라 주세요.';return}
+  if(!await put('meta','unit',{dong,ho,type:t,mir:$('mi1').checked,opt:Object.fromEntries(OPTS.map(([k])=>[k,$('op_'+k).checked&&!(k==='ward'&&t==='84B')]))}))return;type=t;mir=$('mi1').checked;opt=S.meta.unit.opt||{};ROOMS=PLANS[t].rooms;sel=pin=moving=null;$('su').close();rebuild();$('home').click()};
+$('mir').onclick=()=>{mir=!mir;if(S.meta.unit)put('meta','unit',{...S.meta.unit,mir});rebuild()};
+
+// 결과 보고서: A4 한 쪽을 캔버스에 그려 PDF로 묶는다 (단위 mm)
+const FF='system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif',PX=1654/210;
+async function report(){
+  const ds=defs(),u=S.meta.unit||{dong:'',ho:''},txt=JSON.stringify(ds.map(d=>[d.what,d.place]))+ROOMS.map(r=>r.n+r.it.map(i=>i[1])).join()+'대연 디아이엘 사전점검 결과 보고서 세대 정보 동호수타입좌우대칭작성일건보수전완료방별하자내용순번사진계속없음도면위자세한위치기록된하자가없습니다0123456789';
+  await Promise.all([400,700].map(w=>document.fonts.load(`${w} 20px "IBM Plex Sans KR"`,txt).catch(()=>{})));
+  const cv=document.createElement('canvas');cv.width=1654;cv.height=2339;const g=cv.getContext('2d'),out=[];let y=0,n=0,N=0,dry=true;
+  const font=(z,b)=>{g.font=`${b?700:400} ${z}px ${FF}`},T=(t,x,yy,z=3.7,b,c='#2c1f19',a='left')=>{if(dry)return;font(z,b);g.fillStyle=c;g.textAlign=a;g.fillText(t,x,yy);g.textAlign='left'},B=(x,yy,w,h,c)=>{if(!dry){g.fillStyle=c;g.fillRect(x,yy,w,h)}},O=(x,yy,w,h)=>{if(!dry){g.strokeStyle='#bfae9d';g.lineWidth=.25;g.strokeRect(x,yy,w,h)}};
+  const wrap=(t,w,z,b)=>{font(z,b);const o=[];for(const p of String(t).split('\n')){let l='';for(const c of p){if(g.measureText(l+c).width>w&&l){const k=l.lastIndexOf(' ');if(k>l.length*.55&&c!==' '){o.push(l.slice(0,k));l=l.slice(k+1)+c}else{o.push(l);l=c===' '?'':c}}else l+=c}o.push(l)}return o};
+  const begin=()=>{n++;g.setTransform(PX,0,0,PX,0,0);if(!dry){g.fillStyle='#fff';g.fillRect(0,0,210,297)}y=16},end=async()=>{T(`대연 디아이엘 ${u.dong}동 ${u.ho}호`,15,288,3.2,0,'#6f5b4e');T(`${n} / ${N}`,195,288,3.2,0,'#6f5b4e','right');if(!dry)out.push(await new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(Error('쪽 만들기 실패')),'image/jpeg',.88)))};
+  const pic=async(p,x,yy,w,h)=>{if(dry)return;const m=new Image;m.src=p;try{await m.decode()}catch{T('사진을 열 수 없음',x+2,yy+6,3.2);return}const k=Math.min(w/m.naturalWidth,h/m.naturalHeight),a=m.naturalWidth*k,b=m.naturalHeight*k;g.drawImage(m,x+(w-a)/2,yy+(h-b)/2,a,b)};
+  const head=(r,c)=>{T(r.n+(c?' (계속)':''),15,y+5,5,1,'#74202f');if(!c)T(ds.filter(d=>d.room===r.id).length+'건',195,y+5,3.7,0,'#6f5b4e','right');y+=8;B(15,y,180,8,'#efe6da');for(const[t,x,w]of[['순번',15,16],['사진',31,74],['내용',105,90]]){O(x,y,w,8);T(t,x+w/2,y+5.4,3.7,1,'#2c1f19','center')}y+=8};
+  const plan=snap?.(1500,Math.round(1500*98/180));
+  for(dry of[true,false]){n=0;begin();
+    T('사전점검 결과 보고서',15,y+8,9,1);T('대연 디아이엘',195,y+8,4.2,0,'#6f5b4e','right');y+=14;B(15,y,180,.8,'#74202f');y+=10;
+    T('1. 세대 정보',15,y,5.2,1);y+=4;const od=ds.filter(d=>!d.done).length,dd=new Date;
+    [[['동',u.dong+'동'],['호수',u.ho+'호']],[['타입',type+(mir?' (좌우대칭형)':' (기본형)')],['작성일',`${dd.getFullYear()}. ${dd.getMonth()+1}. ${dd.getDate()}.`]],[['하자',ds.length+'건'],['보수 상태',`보수 전 ${od}건, 완료 ${ds.length-od}건`]]].forEach(q=>{q.forEach(([a,b],i)=>{const x=15+i*90;B(x,y,26,9,'#efe6da');O(x,y,26,9);O(x+26,y,64,9);T(a,x+13,y+6,3.7,1,'#2c1f19','center');T(b,x+30,y+6)});y+=9});y+=6;
+    if(plan){if(!dry){B(15,y,180,98,'#f5eee6');g.drawImage(plan.c,15,y,180,98);for(const[t,a,b]of plan.rooms){font(2.9,1);const w=g.measureText(t).width+2.4,x=15+a*180,yy=y+b*98+(plan.pins.length?3:0);g.fillStyle='#ffffffe0';g.fillRect(x-w/2,yy-2.2,w,4.4);T(t,x,yy+1,2.9,1,'#2c1f19','center')}
+        for(const[t,a,b,z]of plan.pins){const x=15+a*180,yy=y+b*98-2.6;g.beginPath();g.arc(x,yy,2.7,0,7);g.fillStyle=z?'#7d7a5c':'#a3262f';g.fill();g.strokeStyle='#fff';g.lineWidth=.4;g.stroke();T(String(t),x,yy+1.1,3,1,'#fff','center')}}y+=103;T('도면의 번호는 아래 표의 순번과 같습니다. 가구는 예시입니다.',15,y,3.2,0,'#6f5b4e');y+=10}
+    T('2. 방별 하자 내용',15,y,5.2,1);y+=6;if(!ds.length){T('기록된 하자가 없습니다.',15,y+3);y+=8}
+    for(const r of ROOMS){const rs=ds.filter(d=>d.room===r.id);if(!rs.length)continue;let first=true;
+      for(const d of rs){const ph=(d.photos||[]).filter(okp),ls=[...wrap(iname(d)+(d.done?' [보수 완료]':''),84,3.9,1).map(t=>[t,1]),...(d.place?wrap('위치: '+d.place,84,3.7).map(t=>[t,0,'#6f5b4e']):[]),...wrap(d.what,84,3.7).map(t=>[t,0])],C=Math.max(1,Math.ceil(ph.length/8),Math.ceil(ls.length/30));
+        for(let c=0;c<C;c++){const p=ph.slice(c*8,c*8+8),l=ls.slice(c*30,c*30+30),ih=p.length===1?50:Math.ceil(p.length/2)*32,h=Math.max(16,(p.length?ih+4:0),l.length*5.8+6);
+          if(y+h+(first?16:0)>280){await end();begin();head(r,!first);first=false}else if(first){head(r);first=false}
+          O(15,y,16,h);O(31,y,74,h);O(105,y,90,h);T(String(d.no),23,y+h/2+1.3,4.2,1,'#2c1f19','center');
+          if(p.length===1)await pic(p[0],33,y+2,70,50);else for(let i=0;i<p.length;i++)await pic(p[i],33+(i%2)*36,y+2+Math.floor(i/2)*32,34,30);if(!ph.length)T('사진 없음',68,y+h/2+1,3.5,0,'#6f5b4e','center');
+          l.forEach(([t,b,co],i)=>T(t,108,y+7+i*5.8,b?3.9:3.7,b,co));y+=h}}
+      y+=7}
+    await end();N=n}
+  return{pages:out,pdf:await topdf(out)}}
+async function topdf(js){const parts=[],off=[];let len=0;const add=x=>{const b=typeof x==='string'?new TextEncoder().encode(x):x;parts.push(b);len+=b.length},obj=(i,x)=>{off[i]=len;add(`${i} 0 obj\n`);add(x);add('\nendobj\n')};
+  add('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,`<</Type/Pages/Count ${js.length}/Kids[${js.map((_,i)=>3+i*3+' 0 R').join(' ')}]>>`);
+  for(let i=0;i<js.length;i++){const a=3+i*3,b=new Uint8Array(await js[i].arrayBuffer()),c='q 595.28 0 0 841.89 0 0 cm /I Do Q';obj(a,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I ${a+2} 0 R>>>>/Contents ${a+1} 0 R>>`);obj(a+1,`<</Length ${c.length}>>stream\n${c}\nendstream`);
+    off[a+2]=len;add(`${a+2} 0 obj\n<</Type/XObject/Subtype/Image/Width 1654/Height 2339/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${b.length}>>stream\n`);add(b);add('\nendstream\nendobj\n')}
+  const x=len,n=js.length*3+3;add(`xref\n0 ${n}\n0000000000 65535 f \n`+Array.from({length:n-1},(_,i)=>String(off[i+1]).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${n}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(parts,{type:'application/pdf'})}
+let made=null,urls=[],dl=null;const dlp=self.claude?.use?claude.use('downloads').then(d=>dl=d).catch(()=>null):Promise.resolve(null);
+const day=()=>{const d=new Date;return`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,0)}${String(d.getDate()).padStart(2,0)}`},fname=e=>{const u=S.meta.unit||{};return`디아이엘_${u.dong}동_${u.ho}호_${type}_${e==='pdf'?'사전점검':'백업'}_${day()}.${e}`};
+async function saveFile(b,name){
+  if(dl){try{await dl.save({filename:name,data:b});return true}catch(e){if(e?.code!=='declined')toast('이 화면에서는 저장할 수 없습니다. 잠시 뒤 다시 시도해 주세요.');return false}}
+  if(self.claude?.use){toast('저장 기능을 준비하고 있습니다. 잠시 뒤 다시 눌러 주세요.');return false}
+  const f=new File([b],name,{type:b.type});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return true}catch(e){if(e.name==='AbortError')return false}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return true}
+$('exp').onclick=async()=>{if(!ready||busy)return;if(!S.meta.unit)return setup();made=null;$('pdf').disabled=true;$('pages').hidden=true;$('est').textContent='보고서를 만드는 중입니다.';$('ex').showModal();$('exp').disabled=true;
+  try{const r=await report();made=r.pdf;urls.forEach(u=>URL.revokeObjectURL(u));urls=r.pages.map(b=>URL.createObjectURL(b));$('pages').innerHTML=urls.map((u,i)=>`<img src="${u}" alt="보고서 ${i+1}쪽">`).join('');$('pages').hidden=false;$('pages').scrollTop=0;$('est').textContent=`${r.pages.length}쪽, ${(made.size/1048576).toFixed(1)}MB. 아래에서 미리 볼 수 있습니다.`;$('pdf').disabled=false}
+  catch(e){console.error(e);$('est').textContent='보고서를 만들지 못했습니다. 기록은 그대로 있으니 닫고 다시 시도해 주세요.'}$('exp').disabled=false};
+$('exx').onclick=()=>$('ex').close();$('pdf').onclick=async()=>{if(made&&await saveFile(made,fname('pdf')))toast('PDF를 내보냈습니다.')};
+$('bk').onclick=async()=>{const{checks,defects,meta}=S;if(await saveFile(new Blob([JSON.stringify({app:'hajanote-dil',v:1,data:{checks,defects,meta}})],{type:'application/json'}),fname('json')))toast('백업 파일을 내보냈습니다.')};
+let sure=0;$('wipe').onclick=async()=>{const b=$('wipe');if(!sure){sure=setTimeout(()=>{sure=0;b.textContent='이 기기의 기록 모두 지우기'},6000);b.textContent='정말 지울까요? 한 번 더 누르면 되돌릴 수 없습니다';return}clearTimeout(sure);sure=0;b.textContent='이 기기의 기록 모두 지우기';try{await tx('readwrite',s=>s.clear())}catch{return toast('지우지 못했습니다. 다시 시도해 주세요.')}for(const c in S)S[c]={};mir=false;opt={};sel=pin=moving=null;$('ex').close();rebuild();setup();toast('이 기기의 기록을 모두 지웠습니다.')};
+let pend=null;$('im').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const o=x=>x&&typeof x==='object'&&!Array.isArray(x);
+  try{const j=JSON.parse(await f.text()),x=j.data;if(j.app!=='hajanote-dil'||!['checks','defects','meta'].every(c=>o(x?.[c])))throw 0;const u=x.meta.unit;if(!o(u)||!PLANS[u.type]||!/^\d{1,4}$/.test(u.dong)||!/^\d{1,4}$/.test(u.ho))throw 0;
+    for(const d of Object.values(x.defects))if(!o(d)||!PLANS[d.t]?.rooms.some(r=>r.id===d.room)||!Number.isFinite(d.no)||!Number.isFinite(d.at)||typeof d.what!=='string'||!Array.isArray(d.photos)||d.pos&&!(d.pos.length===2&&d.pos.every(Number.isFinite)))throw 0;pend=x}catch{return toast('이 노트의 백업 파일이 아니거나 손상된 파일입니다.')}
+  const go=async()=>{const old={checks:S.checks,defects:S.defects,meta:S.meta},wr=x=>tx('readwrite',s=>{s.clear();let r;for(const c of['checks','defects','meta'])for(const i in x[c])r=s.put(x[c][i],c+'/'+i);return r||{}}),use=x=>{Object.assign(S,{checks:{...x.checks},defects:{...x.defects},meta:{...x.meta}});const u=S.meta.unit;if(u){type=u.type;mir=!!u.mir;opt=u.opt||{};ROOMS=PLANS[type].rooms}sel=pin=moving=null;rebuild()};
+    try{await wr(pend);use(pend);$('ex').close();toast('백업으로 바꿨습니다.',async()=>{await wr(old);use(old)})}catch{toast('불러오지 못했습니다. 저장 공간을 확인해 주세요.')}};go()};
+
+const h=self.claude?.hot;h?.snapshot?.(()=>({sel}));
+const start=async x=>{try{await load();ready=true}catch(e){console.error(e);toast('이 브라우저에서는 기록을 저장할 수 없습니다. 개인정보 보호 모드인지 확인해 주세요.')}
+  rebuild();if(x?.sel&&R(x.sel))pick(x.sel);if(!ready)return;const d=S.draft.x;
+  if(!S.meta.unit)setup();else if(d&&d.t===type&&R(d.room)&&(!d.id||S.defects[d.id])&&(d.what||d.place||d.photos?.length||d.id)){sel=d.room;draw();form({...d,id:d.id||undefined});toast('쓰던 내용을 그대로 불러왔습니다.')}};
+h?.ready?h.ready(start):start(h?.data);
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
