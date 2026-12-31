@@ -89,7 +89,7 @@ dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(560
 <dialog id="ld" aria-labelledby="lh"><div id="lst"></div></dialog>
 <style>
 #su form,#ex>div{padding:22px 16px 16px;display:grid;gap:16px}#su label{display:grid;gap:5px;font-weight:600}#su .un{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ty label[hidden]{display:none!important}.op label{font-size:15px;padding:11px 12px}fieldset{border:0;padding:0;margin:0}legend{font-weight:600;padding:0;margin-bottom:6px}.ty{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600;padding:0;margin-bottom:6px}.ty{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ty label{position:relative;display:block!important;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:18px}.ty small{display:block;font-weight:400;color:var(--dim);font-size:13px}
 .ty input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}.ty label:has(:checked){background:var(--wine);border-color:var(--wine);color:#fff}.ty label:has(:checked) small{color:#f3d9d4}.ty label:has(:focus-visible){outline:3px solid var(--gold)}.ty label:has(:disabled){background:var(--soft);color:var(--dim)}
 #pages{display:grid;gap:10px;background:var(--g);padding:10px;border-radius:12px;max-height:46vh;overflow-y:auto}#pages img{width:100%;display:block;box-shadow:0 1px 6px #2c1f1940}
@@ -99,17 +99,18 @@ dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(560
 <div class="un"><label>동<input id="dong" class="f" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="101" required></label><label>호수<input id="ho" class="f" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1203" required></label></div>
 <fieldset><legend>타입</legend><div class="ty" id="tys"></div></fieldset>
 <fieldset><legend>집 방향</legend><div class="ty"><label><input type="radio" name="mi" id="mi0" value="0" checked>기본형<small>분양 도면 그대로</small></label><label><input type="radio" name="mi" id="mi1" value="1">좌우대칭형<small>도면이 뒤집힌 집</small></label></div></fieldset>
-<fieldset><legend>계약한 유상옵션 <small style="font-weight:400;color:var(--dim)">해당하는 것만</small></legend><div class="ty op" id="ops"></div></fieldset><p id="suerr" role="alert" style="color:#9c1c1c" hidden></p><button class="main" style="min-height:50px">점검 시작하기</button><small class="d">입력한 정보와 사진은 이 휴대폰에만 저장됩니다. 방향은 도면 위 버튼으로 언제든 바꿀 수 있어요.</small></form></dialog>
+<p id="suerr" role="alert" style="color:#9c1c1c" hidden></p><button class="main" style="min-height:50px">점검 시작하기</button><small class="d">입력한 정보와 사진은 이 휴대폰에만 저장됩니다. 방향은 도면 위 버튼으로 언제든 바꿀 수 있어요.</small></form></dialog>
 <dialog id="ex" aria-labelledby="eh"><div><div class="row"><h2 id="eh">결과 보고서</h2><button id="exx">닫기</button></div><p id="est" role="status"></p><div id="pages" hidden tabindex="0" aria-label="보고서 미리보기"></div><button id="pdf" class="main" style="min-height:50px" disabled>PDF 저장하기</button>
 <div><b>기록 백업</b><br><small>휴대폰을 바꾸거나 기록을 되살릴 때 쓰는 파일입니다. PDF로는 기록을 되살릴 수 없습니다.</small></div><div class="g2"><button id="bk">백업 저장</button><label class="file">백업 불러오기<input id="im" type="file" accept=".json,application/json"></label></div><button id="wipe" style="color:#9c1c1c">이 기기의 기록 모두 지우기</button></div></dialog>
 <div id="toast" class="row" hidden role="status"><span></span><button>되돌리기</button></div>
 <script src="three.min.js"></script>
 <script>
 {
+// 유상옵션 조건이 붙은 항목은 지금 화면에 나오지 않는다 (예전 기록의 이름 표시용)
 // 점검 항목: [키, 이름, 한 줄 요령, 자세한 방법(앞에 *는 놓치기 쉬운 항목), 유상옵션 조건]. 키는 저장된 기록과 이어지므로 바꾸지 말 것
 const OPTS=[['mid','중문'],['ac','시스템에어컨'],['appl','빌트인 가전'],['ward','안방 붙박이장'],['tile','포세린 타일 바닥'],['grout','컬러 줄눈']];
 const is84=t=>t.startsWith('84'),I=(...a)=>a;
-const FL=I('floor','바닥 마루','걸어 보며 들뜸·소리, 찍힘과 긁힘','창가와 문 앞을 밟아 삐걱거리거나 꿀렁이는 곳을 찾습니다. 손전등을 바닥에 낮게 비추면 긁힘과 이음 벌어짐이 잘 보입니다.'),FM=[...FL,'!tile'],
+const FL=I('floor','바닥 마루','걸어 보며 들뜸·소리, 찍힘과 긁힘','창가와 문 앞을 밟아 삐걱거리거나 꿀렁이는 곳을 찾습니다. 손전등을 바닥에 낮게 비추면 긁힘과 이음 벌어짐이 잘 보입니다.'),FM=I('floor','바닥','들뜸·소리, 찍힘과 긁힘, 이음매 높이 차이','마루는 창가와 문 앞을 밟아 삐걱거리는 곳을 찾습니다. 타일 바닥이면 네 모서리와 가운데를 동전으로 가볍게 두드려 맑고 빈 소리가 나는 곳을 적고, 이음매에 카드가 걸리는지 봅니다. 손전등을 낮게 비추면 긁힘과 실금이 잘 보입니다.'),
 LV=I('level','바닥 수평','구슬이 한쪽으로 구르는지, 수평계 앱','*구슬이나 탁구공을 여러 방향으로 놓아 봅니다. 계속 한쪽으로 구르면 휴대폰 수평계 앱의 화면을 함께 찍어 두세요. 문턱처럼 바닥이 바뀌는 곳은 카드를 대어 높이 차이를 봅니다.'),
 SK=I('skirt','걸레받이·몰딩','벌어진 틈, 파손, 재료가 바뀌는 선','벽과 만나는 선을 따라가며 틈과 이음을 봅니다. 마루와 타일이 만나는 경계판이 흔들리거나 들뜨지 않는지도 확인하세요.'),
 WA=I('wall','벽지','들뜸, 찢김, 얼룩, 이음매 벌어짐','손전등을 벽에 바짝 붙여 비스듬히 비추면 들뜸과 주름이 드러납니다. 문을 닫고 문 뒤쪽 벽도 보고, 모서리에 수평계를 세워 벽이 기울지 않았는지 확인합니다.'),
@@ -163,7 +164,7 @@ v1:[SL,I('rail','난간·창','난간 흔들림, 창 여닫힘과 잠금','난�
 v2:[I('tap','수도꼭지','냉수 수압, 연결부 누수','호스 연결부에 물기가 있는지 휴지로 닦아 봅니다. 온수는 입주 후에 확인하세요.'),SL,I('trap','배수구·냄새','뚜껑, 이물질, 악취',''),I('wash','세탁기 자리','폭·깊이·높이 실측, 전용 콘센트','*세탁기와 건조기를 놓을 자리를 줄자로 재고, 급수와 배수 위치를 사진으로 남기세요.'),SF,PT,LK,WI,EL],
 ac:[FD('실외기실 문'),I('gal','갤러리창','여닫힘, 흔들림, 방충망',''),I('unit','배관·배수','배관 구멍 마감, 배수 호스, 실외기 고정','배관이 지나는 구멍 둘레가 메워졌는지 봅니다. 시스템에어컨을 계약했다면 실외기 고정과 대수도 확인합니다.'),PT,SF],
 sh:[FD('방화문'),PT,SF,WI,I('light','조명·감지기','켜짐, 가림',''),],
-all:[I('opts','유상옵션 대조','계약서와 품목·모델·위치·개수 비교','*계약서를 옆에 두고 하나씩 대조합니다. 분양 카탈로그와 다르게 시공된 곳도 여기에 기록하세요.'),I('boil','보일러 겉면','물기, 녹, 누수 흔적, 배관 단열재','*보일러는 켜지 않습니다. 배관 이음의 물기와 녹, 단열재가 벗겨진 곳만 봅니다.'),I('fire','소방 설비','감지기·스프링클러 가림, 도장, 파손','눈으로만 확인하고 만지거나 작동시키지 마세요.'),I('lan','인터넷·TV 단자','위치, 개수, 흔들림',''),I('gap','문·가구 틈','모든 문을 닫고 선과 틈이 고른지','집 전체를 한 바퀴 돌며 문짝 높이와 위·옆·아래 틈을 다시 봅니다.')]
+all:[I('opts','유상옵션 대조','계약서와 품목·모델·위치·개수 비교','*유상옵션을 계약한 집만 확인합니다. 계약서를 옆에 두고 품목, 모델, 위치, 개수를 대조하세요. 분양 공고 기준으로 중문은 '+(t==='59A'?'여닫이(스윙)':'3연동 미닫이')+', 시스템에어컨은 '+(is84(t)?'거실·주방·안방 3대(전실 선택 시 5대)':'거실·안방 2대(전실 선택 시 4대)')+'입니다. 빌트인 가전과 붙박이장은 문이 부딪히지 않는지도 봅니다. 계약하지 않았다면 정상을 누르고 넘어가세요.'),I('boil','보일러 겉면','물기, 녹, 누수 흔적, 배관 단열재','*보일러는 켜지 않습니다. 배관 이음의 물기와 녹, 단열재가 벗겨진 곳만 봅니다.'),I('fire','소방 설비','감지기·스프링클러 가림, 도장, 파손','눈으로만 확인하고 만지거나 작동시키지 마세요.'),I('lan','인터넷·TV 단자','위치, 개수, 흔들림',''),I('gap','문·가구 틈','모든 문을 닫고 선과 틈이 고른지','집 전체를 한 바퀴 돌며 문짝 높이와 위·옆·아래 틈을 다시 봅니다.')]
 })[id==='p2'?'p1':id];
 // 방: id, 이름, 바닥, 사각형들, 이름표 자리. 벽: x1,y1,x2,y2,두께,[종류,시작,끝] (d문 f접이문 o트임 g창 s유리문 a갤러리창)
 // 문짝: 경첩x,y,길이,열린 방향(도),금속 여부. 가구: x1,y1,x2,y2,높이,색,바닥높이. 좌표는 원본 도면 픽셀, K는 1px의 길이(m)
@@ -251,7 +252,7 @@ const seen=r=>vis(r).filter(i=>S.checks[ck(r.id,i[0])]||open(r.id,i[0]).length).
 
 const tx=(m,f)=>new Promise((ok,no)=>{const t=db.transaction('kv',m),r=f(t.objectStore('kv'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)});
 async function load(){db=await new Promise((ok,no)=>{const r=indexedDB.open('hajanote-dil',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});const k=await tx('readonly',s=>s.getAllKeys()),v=await tx('readonly',s=>s.getAll());k.forEach((x,n)=>{const[c,i]=x.split('/');if(S[c])S[c][i]=v[n]});
-  for(const d of Object.values(S.defects))d.t??='59A';for(const k in S.checks)if(!k.includes(':')){S.checks['59A:'+k]=S.checks[k];delete S.checks[k]}navigator.storage?.persist?.().catch(()=>{});const u=S.meta.unit;if(u&&PLANS[u.type]){type=u.type;mir=!!u.mir;opt=u.opt||{};ROOMS=PLANS[type].rooms}}
+  for(const d of Object.values(S.defects))d.t??='59A';for(const k in S.checks)if(!k.includes(':')){S.checks['59A:'+k]=S.checks[k];delete S.checks[k]}navigator.storage?.persist?.().catch(()=>{});const u=S.meta.unit;if(u&&PLANS[u.type]){type=u.type;mir=!!u.mir;ROOMS=PLANS[type].rooms}}
 async function put(c,i,v){const old=S[c][i];if(v)S[c][i]=v;else delete S[c][i];draw();try{await tx('readwrite',s=>v?s.put(v,c+'/'+i):s.delete(c+'/'+i));return true}catch{if(old)S[c][i]=old;else delete S[c][i];draw();toast('저장하지 못했습니다. 휴대폰 저장 공간을 확인해 주세요.');return false}}
 function toast(t,u){clearTimeout(toast.t);undo=u||null;const e=$('toast');e.firstElementChild.textContent=t;e.lastElementChild.hidden=!u;([...document.querySelectorAll('dialog[open]')].pop()||document.body).append(e);e.hidden=false;toast.t=setTimeout(()=>{e.hidden=true},6000)}
 $('toast').lastElementChild.onclick=()=>{const u=undo;undo=null;$('toast').hidden=true;u?.()};
@@ -320,7 +321,7 @@ const wm=[white,white,cap,white,white,white];
 function build(){
 wd.traverse(o=>{o.geometry?.dispose();if(o.userData.r)o.material.dispose()});sc.remove(wd);wd=new T.Group;sc.add(wd);floors=[];const P=PLANS[type],b0=P.b;K=P.K;M=mir?-1:1;CX=(b0[0]+b0[2])/2;CY=(b0[1]+b0[3])/2;hw=(b0[2]-b0[0])/2*K;hd=(b0[3]-b0[1])/2*K;
 P.rooms.forEach(r=>r.rc.forEach(([a,b,c,d])=>{const g=new T.PlaneGeometry((c-a)*K,(d-b)*K),u=g.attributes.uv;for(let n=0;n<u.count;n++)u.setXY(n,(u.getX(n)*(c-a)+a)*K/1.4,(u.getY(n)*(d-b)-d)*K/1.4);
-  const m=new T.Mesh(g,new T.MeshLambertMaterial({map:TX[opt.tile&&(r.id==='liv'||r.id==='kit')?'stone':r.mat]}));m.rotation.x=-Math.PI/2;m.position.set(X((a+c)/2),r.mat==='wood'?.03:.01,Z((b+d)/2));m.receiveShadow=true;m.userData.r=r.id;wd.add(m);floors.push(m);box(a-5,b-5,c+5,d+5,-.25,.24,cap)}));
+  const m=new T.Mesh(g,new T.MeshLambertMaterial({map:TX[r.mat]}));m.rotation.x=-Math.PI/2;m.position.set(X((a+c)/2),r.mat==='wood'?.03:.01,Z((b+d)/2));m.receiveShadow=true;m.userData.r=r.id;wd.add(m);floors.push(m);box(a-5,b-5,c+5,d+5,-.25,.24,cap)}));
 for(const v of P.voids)box(...v,-.25,.24,cap);
 for(const[x1,y1,x2,y2,t,...o]of P.walls){const h=y1===y2,h2=t/2,seg=(a,b,z,H,m)=>h?box(a,y1-h2,b,y1+h2,z,H,m):box(x1-h2,a,x1+h2,b,z,H,m),thin=(a,b,z,H,m,w)=>h?box(a,y1-w,b,y1+w,z,H,m,false):box(x1-w,a,x1+w,b,z,H,m,false);
   let p=(h?x1:y1)-h2;const end=(h?x2:y2)+h2;
@@ -378,16 +379,15 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoom(t.zoom*Math.exp(-e.delta
 try{scene();$('msg').hidden=true}catch(e){console.error(e);$('labels').hidden=true;$('msg').textContent='이 기기에서는 입체 도면을 열 수 없습니다. 아래에서 방을 골라 주세요.'}
 draw();
 // 우리 집 정보
-const wd84=()=>{const b=document.querySelector('[name=ty]:checked')?.value==='84B',e=$('op_ward');if(e){e.closest('label').hidden=b}};$('tys').onchange=()=>wd84();
 function tip(){const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(app)return;const k=/KAKAOTALK/i.test(ua),ia=k||/NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua);
   if(ia){$('tipt').textContent='다른 앱 안에서 열린 화면입니다. 여기서 쓴 기록은 Safari에서 보이지 않으니 기본 브라우저에서 열어 주세요.';if(k){$('tipa').hidden=false;$('tipa').href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}}
   else if(ios)$('tipt').textContent='오래 보관하려면 먼저 Safari의 공유 버튼에서 "홈 화면에 추가"를 누르고, 홈 화면 아이콘으로 열어 시작하세요. Safari에서 쓴 기록은 홈 화면 앱으로 옮겨지지 않습니다.';else return;$('tip').hidden=false}
 async function oldNote(){try{if(!(await indexedDB.databases()).some(d=>d.name==='hajanote'))return;const d=await new Promise((ok,no)=>{const r=indexedDB.open('hajanote');r.onsuccess=()=>ok(r.result);r.onerror=no});const n=d.objectStoreNames.contains('kv')?await new Promise(ok=>{const r=d.transaction('kv').objectStore('kv').count();r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(0)}):0;d.close();$('oldn').hidden=!n}catch{}}
-function setup(){tip();oldNote();const u=S.meta.unit;$('dong').value=u?.dong||'';$('ho').value=u?.ho||'';$('tys').innerHTML=['59A','59B','84A','84B'].map(t=>`<label><input type="radio" name="ty" id="ty${t}" value="${t}" ${PLANS[t]?'':'disabled'} ${u?.type===t?'checked':''}>${t}<small>${PLANS[t]?PLANS[t].rooms.length-1+'개 공간':'도면 준비 중'}</small></label>`).join('');$('ops').innerHTML=OPTS.map(([k,n])=>`<label><input type="checkbox" id="op_${k}" ${opt[k]?'checked':''}>${n}</label>`).join('');wd84();$(mir?'mi1':'mi0').checked=true;$('suerr').hidden=true;if(!$('su').open)$('su').showModal()}
+function setup(){tip();oldNote();const u=S.meta.unit;$('dong').value=u?.dong||'';$('ho').value=u?.ho||'';$('tys').innerHTML=['59A','59B','84A','84B'].map(t=>`<label><input type="radio" name="ty" id="ty${t}" value="${t}" ${PLANS[t]?'':'disabled'} ${u?.type===t?'checked':''}>${t}<small>${PLANS[t]?PLANS[t].rooms.length-1+'개 공간':'도면 준비 중'}</small></label>`).join('');$(mir?'mi1':'mi0').checked=true;$('suerr').hidden=true;if(!$('su').open)$('su').showModal()}
 $('unit').onclick=()=>{if(ready)setup()};$('su').addEventListener('cancel',e=>{if(!S.meta.unit)e.preventDefault()});
 for(const i of['dong','ho'])$(i).oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'')};
 $('suf').onsubmit=async e=>{e.preventDefault();const t=document.querySelector('[name=ty]:checked')?.value,dong=$('dong').value,ho=$('ho').value;if(!t||!dong||!ho){$('suerr').hidden=false;$('suerr').textContent='동, 호수, 타입을 모두 골라 주세요.';return}
-  if(!await put('meta','unit',{dong,ho,type:t,mir:$('mi1').checked,opt:Object.fromEntries(OPTS.map(([k])=>[k,$('op_'+k).checked&&!(k==='ward'&&t==='84B')]))}))return;type=t;mir=$('mi1').checked;opt=S.meta.unit.opt||{};ROOMS=PLANS[t].rooms;sel=pin=moving=null;$('su').close();rebuild();$('home').click()};
+  if(!await put('meta','unit',{dong,ho,type:t,mir:$('mi1').checked}))return;type=t;mir=$('mi1').checked;ROOMS=PLANS[t].rooms;sel=pin=moving=null;$('su').close();rebuild();$('home').click()};
 $('mir').onclick=()=>{mir=!mir;if(S.meta.unit)put('meta','unit',{...S.meta.unit,mir});rebuild()};
 
 // 결과 보고서: A4 한 쪽을 캔버스에 그려 PDF로 묶는다 (단위 mm)
@@ -436,11 +436,11 @@ $('exp').onclick=async()=>{if(!ready||busy)return;if(!S.meta.unit)return setup()
   catch(e){console.error(e);$('est').textContent='보고서를 만들지 못했습니다. 기록은 그대로 있으니 닫고 다시 시도해 주세요.'}$('exp').disabled=false};
 $('exx').onclick=()=>$('ex').close();$('pdf').onclick=async()=>{if(made&&await saveFile(made,fname('pdf')))toast('PDF를 내보냈습니다.')};
 $('bk').onclick=async()=>{const{checks,defects,meta}=S;if(await saveFile(new Blob([JSON.stringify({app:'hajanote-dil',v:1,data:{checks,defects,meta}})],{type:'application/json'}),fname('json')))toast('백업 파일을 내보냈습니다.')};
-let sure=0;$('wipe').onclick=async()=>{const b=$('wipe');if(!sure){sure=setTimeout(()=>{sure=0;b.textContent='이 기기의 기록 모두 지우기'},6000);b.textContent='정말 지울까요? 한 번 더 누르면 되돌릴 수 없습니다';return}clearTimeout(sure);sure=0;b.textContent='이 기기의 기록 모두 지우기';try{await tx('readwrite',s=>s.clear())}catch{return toast('지우지 못했습니다. 다시 시도해 주세요.')}for(const c in S)S[c]={};mir=false;opt={};sel=pin=moving=null;$('ex').close();rebuild();setup();toast('이 기기의 기록을 모두 지웠습니다.')};
+let sure=0;$('wipe').onclick=async()=>{const b=$('wipe');if(!sure){sure=setTimeout(()=>{sure=0;b.textContent='이 기기의 기록 모두 지우기'},6000);b.textContent='정말 지울까요? 한 번 더 누르면 되돌릴 수 없습니다';return}clearTimeout(sure);sure=0;b.textContent='이 기기의 기록 모두 지우기';try{await tx('readwrite',s=>s.clear())}catch{return toast('지우지 못했습니다. 다시 시도해 주세요.')}for(const c in S)S[c]={};mir=false;sel=pin=moving=null;$('ex').close();rebuild();setup();toast('이 기기의 기록을 모두 지웠습니다.')};
 let pend=null;$('im').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const o=x=>x&&typeof x==='object'&&!Array.isArray(x);
   try{const j=JSON.parse(await f.text()),x=j.data;if(j.app!=='hajanote-dil'||!['checks','defects','meta'].every(c=>o(x?.[c])))throw 0;const u=x.meta.unit;if(!o(u)||!PLANS[u.type]||!/^\d{1,4}$/.test(u.dong)||!/^\d{1,4}$/.test(u.ho))throw 0;
     for(const d of Object.values(x.defects))if(!o(d)||!PLANS[d.t]?.rooms.some(r=>r.id===d.room)||!Number.isFinite(d.no)||!Number.isFinite(d.at)||typeof d.what!=='string'||!Array.isArray(d.photos)||d.pos&&!(d.pos.length===2&&d.pos.every(Number.isFinite)))throw 0;pend=x}catch{return toast('이 노트의 백업 파일이 아니거나 손상된 파일입니다.')}
-  const go=async()=>{const old={checks:S.checks,defects:S.defects,meta:S.meta},wr=x=>tx('readwrite',s=>{s.clear();let r;for(const c of['checks','defects','meta'])for(const i in x[c])r=s.put(x[c][i],c+'/'+i);return r||{}}),use=x=>{Object.assign(S,{checks:{...x.checks},defects:{...x.defects},meta:{...x.meta}});const u=S.meta.unit;if(u){type=u.type;mir=!!u.mir;opt=u.opt||{};ROOMS=PLANS[type].rooms}sel=pin=moving=null;rebuild()};
+  const go=async()=>{const old={checks:S.checks,defects:S.defects,meta:S.meta},wr=x=>tx('readwrite',s=>{s.clear();let r;for(const c of['checks','defects','meta'])for(const i in x[c])r=s.put(x[c][i],c+'/'+i);return r||{}}),use=x=>{Object.assign(S,{checks:{...x.checks},defects:{...x.defects},meta:{...x.meta}});const u=S.meta.unit;if(u){type=u.type;mir=!!u.mir;ROOMS=PLANS[type].rooms}sel=pin=moving=null;rebuild()};
     try{await wr(pend);use(pend);$('ex').close();toast('백업으로 바꿨습니다.',async()=>{await wr(old);use(old)})}catch{toast('불러오지 못했습니다. 저장 공간을 확인해 주세요.')}};go()};
 
 const h=self.claude?.hot;h?.snapshot?.(()=>({sel}));
