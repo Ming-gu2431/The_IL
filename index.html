@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>하자노트</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="새 아파트 사전점검 때 하자를 사진과 함께 기록하세요. 가입 없이, 내 휴대폰에만 저장됩니다.">
+<meta name="theme-color" content="#2340c8">
+<meta name="apple-mobile-web-app-title" content="하자노트">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10131f);--ink:light-dark(#141829,#f0f2fa);--dim:light-dark(#596078,#a5adc6);--line:light-dark(#d9dded,#30374f);--soft:light-dark(#eef1fd,#1b2136);--blue:#2340c8;--link:light-dark(#2340c8,#9db0ff);--tag:#ff6a2b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+.in{max-width:760px;margin:auto;padding-inline:16px}
+h1,h2,p{margin:0}button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:6px 14px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.main{background:var(--tag);border-color:var(--tag);color:#1d0b02;font-weight:700}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--blue);color:#fff;padding-block:20px 18px}
+header h1{font-size:32px;line-height:1.05;font-weight:700}
+#home{width:100%;margin-top:10px;min-height:44px;background:none;border:0;border-bottom:1px solid #ffffff80;color:#fff;border-radius:0;padding:4px 0}
+#home::placeholder{color:#d3dbff;opacity:1}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.nums b{display:block;font-size:32px;line-height:1.1}.nums span{font-size:14px}
+#state{font-size:14px;margin-top:12px;color:#e2e7ff}
+</style>
+<header><div class="in">
+<h1>하자노트</h1>
+<input id="home" aria-label="집 이름" placeholder="우리 집 이름 (예: 101동 1203호)" maxlength="60" disabled>
+<div class="nums"><div><b id="n1">0</b><span>점검한 항목</span></div><div><b id="n2">0</b><span>기록한 하자</span></div><div><b id="n3">0</b><span>보수 남음</span></div></div>
+<p id="state" role="status">저장된 기록을 불러오는 중입니다.</p>
+</div></header>
+<style>
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:grid;grid-template-columns:1fr 1fr}
+nav button{border:0;border-radius:0;border-bottom:4px solid transparent;font-weight:600;min-height:52px;background:none}
+nav [aria-pressed=true]{border-color:var(--tag)}
+#rooms{display:flex;gap:8px;overflow-x:auto;padding-block:16px;margin-inline:-16px;padding-inline:16px}
+#rooms button{flex:none}#rooms [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.row{display:flex;gap:12px;justify-content:space-between;align-items:center}
+h2{font-size:22px}
+#items{list-style:none;margin:8px 0 0;padding:0}
+#items li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding-block:12px;border-top:1px solid var(--line)}
+#items small{display:block;color:var(--dim);font-size:14px}
+.two{display:flex}.two button{padding-inline:12px}.two button:first-child{border-radius:8px 0 0 8px}.two button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.ok[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.bad[aria-pressed=true]{background:var(--tag);border-color:var(--tag);color:#1d0b02;font-weight:700}
+main{padding-bottom:110px}
+.add{position:fixed;inset:auto 0 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);z-index:2}
+.add button{display:block;width:100%;max-width:728px;margin:auto;min-height:52px}
+</style>
+<style>
+#tip{background:var(--soft);padding-block:14px}#tip p+p{margin-top:6px}#tip a{color:var(--link);font-weight:600;display:inline-block;padding-block:8px}
+#more{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}#more p{margin-top:8px}
+.file{position:relative;overflow:hidden;display:inline-grid;place-items:center;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 14px}.file input{position:absolute;inset:0;opacity:0;width:100%;height:100%}.file:focus-within{outline:3px solid var(--tag)}
+</style>
+<div id="tip" hidden><div class="in"><p id="tiptext"></p><a id="tiplink" hidden>Safari로 열기</a><button id="tipx">닫기</button></div></div>
+<nav><div class="in"><button id="t1" aria-pressed="true">방별 점검</button><button id="t2" aria-pressed="false">하자 목록</button></div></nav>
+<main class="in">
+<section id="v1">
+<div id="rooms" aria-label="방 선택"></div>
+<div class="row"><h2 id="rname"></h2><button id="addroom">방 추가</button></div>
+<form id="roomform" class="row" hidden style="margin-top:10px"><input id="newroom" class="f" aria-label="새 방 이름" placeholder="예: 드레스룸" maxlength="20" required><button class="main" style="flex:none">추가</button></form>
+<ul id="items"></ul>
+</section>
+<style>
+#v2{padding-top:16px}#v2 .row{flex-wrap:wrap}
+#list{display:grid;gap:0;margin-top:12px}
+#list article{border-top:1px solid var(--line);padding-block:18px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px}
+.no{width:44px;height:44px;background:var(--tag);color:#1d0b02;font-weight:700;display:grid;place-items:center;border-radius:4px;transform:rotate(-4deg)}
+.fixed .no{background:var(--soft);color:var(--dim)}
+#list h3{margin:0;font-size:17px}#list p{white-space:pre-wrap}.dim{color:var(--dim);font-size:14px}
+.ph{display:flex;gap:8px;overflow-x:auto;margin-top:10px}.ph>*{flex:none}
+.ph img{height:120px;max-width:200px;object-fit:cover;border-radius:6px;display:block;background:var(--soft)}
+.ph button{padding:0;border:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.empty{padding:40px 0;color:var(--dim)}
+</style>
+<section id="v2" hidden>
+<div class="row"><button id="left" aria-pressed="false">보수 남은 것만</button><button id="copy">접수용 문구 복사</button></div>
+<textarea id="out" class="f" rows="8" readonly hidden aria-label="접수용 문구" style="margin-top:12px"></textarea>
+<div id="list"></div>
+<div id="more"><h2>백업</h2><p>휴대폰을 바꾸거나 기록을 옮길 때 백업 파일을 저장해 두세요. 사진도 함께 들어갑니다.</p>
+<div class="acts"><button id="exp" disabled>백업 파일 저장</button><label class="file">백업 불러오기<input id="imp" type="file" accept=".json,application/json"></label></div>
+<p class="dim">입력한 기록과 사진은 서버로 보내지 않고 이 기기에만 저장합니다. 점검 항목은 참고용이며, 하자 여부와 보수 범위는 시공사와 계약 내용에 따라 다릅니다.</p></div>
+</section>
+</main>
+<div class="add"><button id="new" class="main" disabled>하자 기록하기</button></div>
+<style>
+.f{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:9px 12px;font-size:16px}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(560px,100%);max-width:100%;max-height:100%;border-radius:12px}
+dialog::backdrop{background:#000a}
+#form{padding:20px 16px;display:grid;gap:14px}#form label{display:grid;gap:5px;font-weight:600}
+#form .f{font-weight:400}#form .main{flex:1}
+.pick{position:relative;border:2px dashed var(--line);border-radius:8px;padding:14px;text-align:center;color:var(--link)}
+.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.pick:focus-within{outline:3px solid var(--tag)}
+.ph div button{display:block;margin-top:4px;width:100%;border:1px solid var(--line);font-size:14px}
+#err{color:light-dark(#b3261e,#ffb4a9)}
+#big{background:#000;width:auto}#big img{display:block;max-width:100%;max-height:80vh;margin:auto}#big button{width:100%;border:0;border-radius:0}
+#toast{position:fixed;left:16px;right:16px;bottom:92px;max-width:520px;margin:auto;background:#141829;color:#fff;border:1px solid #59607a;padding:8px 14px;border-radius:8px;z-index:5;min-height:44px}
+#toast button{background:none;color:#ffb08d;border:0;font-weight:700}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><form id="form">
+<h2 id="dt">하자 기록하기</h2>
+<label>방<select id="froom" class="f"></select></label>
+<label>위치<input id="fplace" class="f" maxlength="80" placeholder="예: 창문 왼쪽 아래 벽지"></label>
+<label>증상<textarea id="fwhat" class="f" rows="3" maxlength="600" placeholder="예: 벽지가 5cm 정도 들떠 있음" required></textarea></label>
+<div class="pick">사진 찍기 또는 고르기<input id="fphoto" type="file" accept="image/*" multiple aria-label="사진 찍기 또는 고르기"></div>
+<div id="fph" class="ph" style="margin:0"></div>
+<p id="err" role="alert" hidden></p>
+<div class="row"><button type="button" id="cancel">취소</button><button id="save" class="main">저장</button></div>
+</form></dialog>
+<dialog id="big" aria-label="사진 크게 보기"><img alt="하자 사진"><button>닫기</button></dialog>
+<div id="toast" class="row" role="status" hidden><span></span><button>되돌리기</button></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// 항목 id는 저장된 기록과 이어지므로 바꾸지 말 것
+const COMMON=[['wall','벽지·도장','들뜸, 찢김, 얼룩, 이음매'],['floor','바닥','찍힘, 들뜸, 소리, 수평'],['ceil','천장·몰딩','처짐, 틈, 얼룩'],['win','창문·방충망','여닫힘, 잠금, 유리 흠집, 틈'],['door','문·손잡이','여닫힘, 긁힘, 잠금'],['elec','조명·콘센트·스위치','켜짐, 흔들림, 전원']];
+const BATH=[['drain','바닥 배수','물이 고이지 않고 빠지는지'],['leak','수전·배관 누수','세면대 아래, 변기 주변'],['tile','타일·줄눈','깨짐, 빈 소리, 줄눈 빠짐'],['toilet','변기','흔들림, 물내림'],['vent','환풍기','작동, 소음'],['sili','실리콘 마감','끊김, 틈, 곰팡이'],['door','문·손잡이','여닫힘, 하부 부식'],['elec','조명·콘센트','켜짐, 방수 덮개']];
+const BASE=[
+['ent','현관',[['door','현관문·도어록','여닫힘, 찍힘, 잠금'],['shoe','신발장','문짝 수평, 경첩, 선반'],['tile','바닥 타일','깨짐, 줄눈, 빈 소리'],['light','센서등','켜짐, 꺼짐'],['wall','벽지·도장','들뜸, 찢김, 얼룩']]],
+['liv','거실',[...COMMON,['pad','월패드·인터폰','화면, 통화, 난방 조절']]],
+['kit','주방',[['sink','싱크대 배수·누수','물을 틀고 하부장 안쪽 확인'],['cab','상하부장','문짝 수평, 경첩, 긁힘'],['top','상판','깨짐, 얼룩, 이음매'],['hood','후드','작동, 소음'],['cook','가스·전기레인지','점화, 차단기'],...COMMON]],
+['bed1','안방',COMMON],['bed2','침실 2',COMMON],['bed3','침실 3',COMMON],['bath1','욕실 1',BATH],['bath2','욕실 2',BATH],
+['bal','발코니',[['drain','바닥 배수','물이 고이지 않고 빠지는지'],['crack','벽·천장 균열','갈라짐, 물 자국'],['win','창문·방충망','여닫힘, 잠금, 틈'],['paint','도장','벗겨짐, 얼룩'],['tap','수전','누수, 물 나옴'],['rail','난간','흔들림, 고정']]]];
+const S={checks:{},defects:{},rooms:{},meta:{}};
+let room='ent',only=false,ready=false,edit=null,pics=[],store,undo=null,busy=false;
+const rooms=()=>[...BASE,...Object.entries(S.rooms).sort((a,b)=>a[1].at-b[1].at).map(([i,r])=>[i,r.name,COMMON])];
+const rname=i=>rooms().find(r=>r[0]===i)?.[1]||'기타';
+const defs=()=>Object.entries(S.defects).map(([id,d])=>({id,...d})).sort((a,b)=>a.no-b.no);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+
+function draw(){
+  const ds=defs(),dis=ready?'':'disabled';
+  $('n1').textContent=Object.values(S.checks).filter(c=>c.v).length;$('n2').textContent=ds.length;$('n3').textContent=ds.filter(d=>!d.done).length;
+  if(document.activeElement!==$('home'))$('home').value=S.meta.home?.name||'';
+  $('home').disabled=$('new').disabled=$('addroom').disabled=!ready;
+  $('rooms').innerHTML=rooms().map(([i,n])=>{const c=ds.filter(d=>d.room===i&&!d.done).length;return `<button data-room="${esc(i)}" aria-pressed="${i===room}">${esc(n)}${c?' '+c:''}</button>`}).join('');
+  $('rname').textContent=rname(room);
+  $('items').innerHTML=(rooms().find(r=>r[0]===room)?.[2]||[]).map(([k,n,h])=>{const v=S.checks[room+'-'+k]?.v;return `<li><div>${n}<small>${h}</small></div><div class="two"><button class="ok" data-k="${k}" data-v="ok" aria-pressed="${v==='ok'}" aria-label="${n} 정상" ${dis}>정상</button><button class="bad" data-k="${k}" data-v="bad" aria-pressed="${v==='bad'}" aria-label="${n} 하자" ${dis}>하자</button></div></li>`}).join('');
+  const show=only?ds.filter(d=>!d.done):ds;
+  $('list').innerHTML=show.map(d=>`<article class="${d.done?'fixed':''}"><div class="no">${esc(d.no)}</div><div><h3>${esc(rname(d.room))}${d.place?' · '+esc(d.place):''}</h3><p>${esc(d.what)}</p><p class="dim">${new Date(d.at).toLocaleDateString('ko-KR')} 기록${d.done?' · 보수 완료':''}</p>${d.photos?.length?`<div class="ph">${d.photos.map(p=>`<button data-big="${esc(store.src(p))}" aria-label="사진 크게 보기"><img src="${esc(store.src(p))}" alt="하자 사진" loading="lazy"></button>`).join('')}</div>`:''}<div class="acts"><button data-act="done" data-id="${esc(d.id)}" ${dis}>${d.done?'미완료로 되돌리기':'보수 완료'}</button><button data-act="edit" data-id="${esc(d.id)}" ${dis}>수정</button><button data-act="del" data-id="${esc(d.id)}" ${dis}>삭제</button></div></div></article>`).join('')||`<p class="empty">${ds.length?'보수가 남은 하자가 없습니다.':'아직 기록한 하자가 없습니다. 아래 버튼으로 첫 하자를 남겨 보세요.'}</p>`;
+  $('copy').disabled=!ds.length;$('exp').disabled=!ready;
+}
+function toast(t,u){clearTimeout(toast.t);undo=u||null;$('toast').hidden=false;$('toast').firstElementChild.textContent=t;$('toast').lastElementChild.hidden=!u;toast.t=setTimeout(()=>{$('toast').hidden=true;undo=null},7000)}
+$('toast').lastElementChild.onclick=()=>{const u=undo;undo=null;$('toast').hidden=true;u?.()};
+
+// 저장소: 이 브라우저(IndexedDB)
+function local(){let d;const tx=(m,f)=>new Promise((ok,no)=>{const t=d.transaction('kv',m),r=f(t.objectStore('kv'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)});return{
+  src:p=>/^data:image\/jpeg;base64,/.test(p)?p:'',
+  put:(c,i,v)=>tx('readwrite',s=>s.put(v,c+'/'+i)),del:(c,i)=>tx('readwrite',s=>s.delete(c+'/'+i)),
+  photo:b=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)}),drop:async()=>{},
+  replace:x=>tx('readwrite',s=>{s.clear();let r;for(const c in x)for(const i in x[c])r=s.put(x[c][i],c+'/'+i);return r||{}}),
+  load:async()=>{d=await new Promise((ok,no)=>{const r=indexedDB.open('hajanote',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+    const ks=await tx('readonly',s=>s.getAllKeys()),vs=await tx('readonly',s=>s.getAll());ks.forEach((k,n)=>{const[c,i]=k.split('/');if(S[c])S[c][i]=vs[n]});navigator.storage?.persist?.().catch(()=>{})}}}
+let q=Promise.resolve();
+function put(c,i,v){const old=S[c][i];S[c]={...S[c]};if(v)S[c][i]=v;else delete S[c][i];draw();
+  const p=q.then(()=>v?store.put(c,i,v):store.del(c,i));q=p.catch(()=>{});
+  return p.then(()=>true,()=>{if(old)S[c][i]=old;else delete S[c][i];draw();toast('저장하지 못했습니다. 연결을 확인하고 다시 시도해 주세요.');return false})}
+
+async function shrink(f){const u=URL.createObjectURL(f);try{const m=new Image;m.src=u;await m.decode();const k=Math.min(1,1600/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(m.naturalWidth*k);c.height=Math.round(m.naturalHeight*k);c.getContext('2d').drawImage(m,0,0,c.width,c.height);return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error()),'image/jpeg',.82))}finally{URL.revokeObjectURL(u)}}
+const fail=t=>{$('err').hidden=!t;$('err').textContent=t||''};
+function drawPics(){$('fph').innerHTML=pics.map((p,n)=>`<div><img src="${esc(p.url)}" alt="첨부 사진 ${n+1}"><button type="button" data-rm="${n}">빼기</button></div>`).join('')}
+function openForm(d={}){edit=d.id||null;$('dt').textContent=edit?'하자 수정하기':'하자 기록하기';$('froom').innerHTML=rooms().map(([i,n])=>`<option value="${esc(i)}">${esc(n)}</option>`).join('');$('froom').value=d.room||room;$('fplace').value=d.place||'';$('fwhat').value=d.what||'';$('fphoto').value='';pics=(d.photos||[]).map(p=>({ref:p,url:store.src(p)}));fail();drawPics();if(!$('dlg').open)$('dlg').showModal()}
+function closeForm(){pics.forEach(p=>p.blob&&URL.revokeObjectURL(p.url));pics=[];$('dlg').close()}
+$('dlg').addEventListener('cancel',e=>{e.preventDefault();if(!busy)closeForm()});
+$('cancel').onclick=closeForm;
+$('fphoto').onchange=async e=>{fail();const fs=[...e.target.files];e.target.value='';$('save').disabled=true;for(const f of fs){try{const b=await shrink(f);pics.push({blob:b,url:URL.createObjectURL(b)})}catch{fail('열 수 없는 사진이 있어 제외했습니다. JPG나 PNG로 다시 시도해 주세요.')}}$('save').disabled=false;drawPics()};
+$('fph').onclick=e=>{const n=e.target.dataset.rm;if(n!=null){const[p]=pics.splice(n,1);if(p.blob)URL.revokeObjectURL(p.url);drawPics()}};
+$('form').onsubmit=async e=>{e.preventDefault();if(busy)return;const what=$('fwhat').value.trim();if(!what)return fail('증상을 적어 주세요.');
+  busy=true;$('save').disabled=$('cancel').disabled=true;$('save').textContent='저장 중';fail();
+  try{for(const p of pics)if(!p.ref)p.ref=await store.photo(p.blob);
+    const old=edit&&S.defects[edit],refs=pics.map(p=>p.ref);
+    const v={no:old?old.no:Math.max(0,...defs().map(d=>d.no))+1,room:$('froom').value,place:$('fplace').value.trim(),what,photos:refs,done:old?!!old.done:false,at:old?old.at:Date.now()};
+    if(!await put('defects',edit||uid(),v))throw 0;
+    (old?.photos||[]).filter(p=>!refs.includes(p)).forEach(p=>store.drop(p).catch(()=>{}));
+    toast(v.no+'번 하자를 저장했습니다.');closeForm()
+  }catch{fail('저장하지 못했습니다. 입력한 내용은 그대로 있으니 다시 시도해 주세요.')}
+  finally{busy=false;$('save').disabled=$('cancel').disabled=false;$('save').textContent='저장'}};
+
+$('rooms').onclick=e=>{const b=e.target.closest('[data-room]');if(b){room=b.dataset.room;const x=$('rooms').scrollLeft;draw();$('rooms').scrollLeft=x}};
+$('items').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const id=room+'-'+b.dataset.k,v=b.dataset.v,was=S.checks[id]?.v;put('checks',id,was===v?null:{v});
+  document.querySelector(`#items [data-k="${b.dataset.k}"][data-v="${v}"]`)?.focus();
+  if(v==='bad'&&was!=='bad')openForm({room,place:rooms().find(r=>r[0]===room)[2].find(i=>i[0]===b.dataset.k)[1]})};
+$('addroom').onclick=()=>{$('roomform').hidden=!$('roomform').hidden;if(!$('roomform').hidden)$('newroom').focus()};
+$('roomform').onsubmit=async e=>{e.preventDefault();const name=$('newroom').value.trim();if(!name)return;const id='r'+uid();if(await put('rooms',id,{name,at:Date.now()})){room=id;$('newroom').value='';$('roomform').hidden=true;draw()}};
+$('home').onchange=e=>put('meta','home',{name:e.target.value.trim()});
+$('new').onclick=()=>openForm();
+const tab=n=>{$('v1').hidden=n!==1;$('v2').hidden=n!==2;$('t1').setAttribute('aria-pressed',n===1);$('t2').setAttribute('aria-pressed',n===2)};
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
+$('left').onclick=()=>{only=!only;$('left').setAttribute('aria-pressed',only);$('left').textContent=only?'전체 보기':'보수 남은 것만';draw()};
+$('list').onclick=e=>{const g=e.target.closest('[data-big]');if(g){$('big').firstElementChild.src=g.dataset.big;return $('big').showModal()}
+  const b=e.target.closest('[data-act]');if(!b)return;const id=b.dataset.id,d=S.defects[id];if(!d)return;
+  if(b.dataset.act==='edit')openForm({id,...d});
+  if(b.dataset.act==='done')put('defects',id,{...d,done:!d.done});
+  if(b.dataset.act==='del'){let back=false;put('defects',id,null).then(ok=>{if(!ok)return;toast(d.no+'번 하자를 삭제했습니다.',()=>{back=true;put('defects',id,d)});setTimeout(()=>{if(!back)(d.photos||[]).forEach(p=>store.drop(p).catch(()=>{}))},9000)})}};
+$('big').lastElementChild.onclick=()=>$('big').close();
+$('copy').onclick=async()=>{const ds=defs().filter(d=>!only||!d.done),t=`[하자 접수] ${S.meta.home?.name||''}`.trim()+`\n총 ${ds.length}건\n\n`+ds.map(d=>`${d.no}. ${rname(d.room)}${d.place?' / '+d.place:''}\n   ${d.what}${d.photos?.length?` (사진 ${d.photos.length}장)`:''}${d.done?' [보수 완료]':''}`).join('\n');
+  try{await navigator.clipboard.writeText(t);toast('복사했습니다. 문자나 카톡에 붙여 넣으세요.')}catch{$('out').hidden=false;$('out').value=t;$('out').select();toast('아래 글을 길게 눌러 복사해 주세요.')}};
+
+$('exp').onclick=async()=>{const n=new Date,f=new File([JSON.stringify({app:'hajanote',v:1,data:S})],`hajanote-${n.getFullYear()}${String(n.getMonth()+1).padStart(2,0)}${String(n.getDate()).padStart(2,0)}.json`,{type:'application/json'});
+  if(navigator.canShare?.({files:[f]})){try{return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
+$('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!ready)return;
+  const o=x=>x&&typeof x==='object'&&!Array.isArray(x);let x;
+  try{const j=JSON.parse(await f.text());if(j.app!=='hajanote'||!Object.keys(S).every(c=>o(j.data?.[c])&&Object.values(j.data[c]).every(o)))throw 0;
+    x={};for(const c in S)x[c]=j.data[c];
+    for(const d of Object.values(x.defects))if(!Number.isFinite(d.no)||!Number.isFinite(d.at)||typeof d.what!=='string'||!Array.isArray(d.photos))throw 0;
+  }catch{return toast('하자노트 백업 파일이 아니거나 손상된 파일입니다.')}
+  if((Object.keys(S.defects).length||Object.keys(S.checks).length)&&!confirm('지금 이 기기에 있는 기록을 지우고 백업 내용으로 바꿀까요?'))return;
+  try{await store.replace(x);Object.assign(S,x);room='ent';draw();toast('백업을 불러왔습니다.')}catch{toast('불러오지 못했습니다. 저장 공간을 확인해 주세요.')}};
+
+function tips(){const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+  if(app)return;const kakao=/KAKAOTALK/i.test(ua),inapp=kakao||/NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua);
+  if(inapp){$('tiptext').textContent='앱 안에서 열린 화면입니다. 기록이 따로 저장되니 Safari 같은 기본 브라우저에서 열어 주세요.';if(kakao){$('tiplink').hidden=false;$('tiplink').textContent='기본 브라우저로 열기';$('tiplink').href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}}
+  else if(ios)$('tiptext').textContent='기록하기 전에 공유 버튼을 눌러 "홈 화면에 추가"한 뒤, 홈 화면 아이콘으로 열어 주세요. Safari에서만 쓰면 오래 열지 않았을 때 기록이 지워질 수 있고, Safari에서 쓴 기록은 홈 화면 앱으로 넘어가지 않습니다.';
+  else return;$('tip').hidden=false}
+$('tipx').onclick=()=>{$('tip').hidden=true};
+
+const say=t=>$('state').textContent=t;
+(async()=>{store=local();draw();tips();
+  try{await store.load();ready=true;say('이 기기에만 저장됩니다.')}catch{say('저장소를 열지 못했습니다. 개인정보 보호 브라우징을 끄고 다시 열어 주세요.')}
+  draw();
+  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})})();
+}
+</script>
+</body>
+</html>
